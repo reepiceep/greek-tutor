@@ -62,7 +62,7 @@ function Forms({ chapter }: { chapter: Chapter }) {
           the same endings you already know from nouns: second declension for masculine and neuter, first declension for feminine.
         </p>
         <ul>
-          <li><strong>2-1-2 adjectives</strong> have three sets of endings: <span className="greek">ἀγαθός, -ή, -όν</span>. After ε, ι or ρ the feminine uses α instead of η: <span className="greek">πονηρός, -ά, -όν</span>; <span className="greek">ἅγιος, -ία, -ον</span>.</li>
+          <li><strong>2-1-2 adjectives</strong> have three sets of endings: <span className="greek">ἀγαθός, -ή, -όν</span>. After ε, ι or ρ the feminine uses α instead of η: <span className="greek">πονηρός, -ά, -όν</span>; <span className="greek">ἅγιος, -ία, -ιον</span>.</li>
           <li><strong>2-2 adjectives</strong> have only two: <span className="greek">αἰώνιος, -ον</span>. The feminine uses the masculine forms, so you will see <span className="greek">ζωὴ αἰώνιος</span>, “eternal life.”</li>
           <li>Agreement does not mean the endings look the same: <span className="greek">ἀγαθὴ ὁδός</span> is feminine even though <span className="greek">ὁδός</span> ends in -ος.</li>
           <li>The <strong>lexical form</strong> of a word with more than one gender is the masculine nominative singular: <span className="greek">ἀγαθαῖς</span> is from <span className="greek">ἀγαθός</span>, not ἀγαθή.</li>

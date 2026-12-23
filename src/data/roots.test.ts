@@ -2,11 +2,12 @@ import { expect, it } from 'vitest'
 import { checkEnglish } from '../lib/greek'
 import { CHAPTERS } from './chapters'
 
-const words = CHAPTERS.filter((c) => c.number >= 10 && c.number <= 30).flatMap((c) => c.vocab)
+const words = CHAPTERS.filter((c) => c.number >= 4 && c.number <= 30).flatMap((c) => c.vocab)
 
-it('chapters 10–30 give a root for every word BBG gives one', () => {
+it('chapters 4–30 give a root for every word BBG gives one', () => {
   expect(words.filter((w) => w.pos !== 'preposition').filter((w) => !w.roots?.length).map((w) => w.lemma))
     .toEqual([
+      'ἀμήν', 'ἐγώ', 'καί', 'δέ', 'νῦν', 'ὁ', 'ὅτι', 'οὐ', 'γάρ', 'εἶπεν', 'μή', 'σύ', 'ὥστε', 'ἀλλά', 'ἦν', 'ἵνα', 'ἀπεκρίθη', 'ἐάν', 'καθώς', 'μου',
       'εἰ', 'εἰ μή', 'ἤδη', 'ἄν', 'ἡμεῖς', 'ἴδε', 'ἰδού', 'οὐδέ', 'ὑμεῖς', 'ὧδε', 'εὐθύς', 'μέν', 'ὅπως', 'οὖν', 'πάλιν', 'ἤ', 'πῶς',
       'ὅτε', 'οὕτως', 'τέ', 'ὅπου', 'τότε', 'ὅταν', 'ὡς', 'ἐκεῖ',
       'ἔτι', 'οὔτε', 'διό', 'μᾶλλον', 'δύο', 'οὗ', 'ἔφη', 'οὐχί', 'μηδέ',
@@ -27,10 +28,10 @@ it('a compound’s prefix is the preposition its lemma starts with', () => {
   for (const w of compounds) expect(bare(w.lemma).startsWith(bare(w.prefix!).slice(0, w.prefix === 'ἐκ' ? 1 : -1)), w.lemma).toBe(true)
 })
 
-it('chapters 10–20: typing any meaning shown for a word is accepted', () => {
-  for (const w of CHAPTERS.filter((c) => c.number >= 10 && c.number <= 20).flatMap((c) => c.vocab)) {
+it('chapters 4–20: typing any meaning shown for a word is accepted', () => {
+  for (const w of CHAPTERS.filter((c) => c.number >= 4 && c.number <= 20).flatMap((c) => c.vocab)) {
     if (w.pos === 'preposition' || w.id === 'an') continue
-    const shown = w.gloss.replace(/(singular|plural|adverb): /g, '').replace(/ \((adj|noun|adv|plural|often untranslated)\)/g, '').replace(/; εἰς τὸν αἰῶνα:/, ';').replace(/[?!]/g, ';')
+    const shown = w.gloss.replace(/(singular|plural noun|plural|adjective|adverb|noun): /g, '').replace(/ \((adj|noun|adv|singular|plural|often untranslated|genitive of ἐγώ)\)/g, '').replace(/; εἰς τὸν αἰῶνα:/, ';').replace(' (him, her)', ', him, her').replace(' (them)', ', them').replace('; “ ” (quotation marks)', '').replace('(one)', 'one').replace('(appointed) time', 'appointed time, time').replace(/[?!]/g, ';')
     expect(checkEnglish(shown, w.accept), `${w.lemma}: ${shown}`).toBe(true)
   }
 })

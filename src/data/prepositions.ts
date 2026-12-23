@@ -13,8 +13,8 @@ export const PREPOSITIONS: VocabWord[] = [
   {
     id: 'eis', lemma: 'εἰς', chapter: 7, pos: 'preposition',
     hook: 'Eisegesis: reading your own ideas into a text.',
-    gloss: 'acc: into, in, among',
-    cases: [{ case: 'accusative', gloss: 'into, in, among', accept: ['into', 'in', 'among'] }],
+    gloss: 'acc: into, in; among',
+    cases: [{ case: 'accusative', gloss: 'into, in; among', accept: ['into', 'in', 'among'] }],
     accept: ['into', 'in', 'among'],
   },
   {
