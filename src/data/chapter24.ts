@@ -231,7 +231,7 @@ export const chapter24: Chapter = {
     { id: 'ago', lemma: 'ἄγω', pos: 'verb', gloss: 'I lead, bring, arrest', roots: ['ἀγ'], hook: 'The verb inside συνάγω (gather together) and συναγωγή.', accept: ['i lead', 'lead', 'i bring', 'bring', 'i arrest', 'arrest', 'go'] },
     { id: 'haima', lemma: 'αἷμα', lexical: 'αἷμα, -ατος, τό', pos: 'noun', gloss: 'blood', roots: ['αἱματ'], hook: 'Hematology, anemia (“bloodless”).', accept: ['blood'] },
     { id: 'hekastos', lemma: 'ἕκαστος', lexical: 'ἕκαστος, -η, -ον', pos: 'adjective', gloss: 'each, every', roots: ['ἑκαστο'], accept: ['each', 'every', 'each one', 'every one'] },
-    { id: 'himation', lemma: 'ἱμάτιον', lexical: 'ἱμάτιον, -ου, τό', pos: 'noun', gloss: 'garment', roots: ['ἱματιο'], hook: 'The himation was a Greek cloak worn over the tunic.', accept: ['garment', 'cloak', 'robe', 'clothing', 'clothes'] },
+    { id: 'himation', lemma: 'ἱμάτιον', lexical: 'ἱμάτιον, -ου, τό', pos: 'noun', gloss: 'garment, cloak', roots: ['ἱματιο'], hook: 'The himation was a Greek cloak worn over the tunic.', accept: ['garment', 'cloak', 'robe', 'clothing', 'clothes'] },
     { id: 'oros', lemma: 'ὄρος', lexical: 'ὄρος, ὄρους, τό', pos: 'noun', gloss: 'mountain, hill', roots: ['ὀρο'], hook: 'Orography: the study of mountains.', accept: ['mountain', 'hill', 'mount'] },
     { id: 'hypago', lemma: 'ὑπάγω', pos: 'verb', gloss: 'I depart', prefix: 'ὑπό', roots: ['ἀγ'], accept: ['i depart', 'depart', 'go away', 'i go away', 'go'] },
     { id: 'phobeomai', lemma: 'φοβέομαι', pos: 'verb', gloss: 'I fear', roots: ['φοβε'], hook: 'Phobia, and every -phobia.', accept: ['i fear', 'fear', 'i am afraid', 'am afraid', 'be afraid'] },

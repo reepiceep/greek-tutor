@@ -243,7 +243,7 @@ export const chapter25: Chapter = {
   short: 'Perfect',
   topics: ['perfect'],
   vocab: [
-    { id: 'aiteo', lemma: 'αἰτέω', pos: 'verb', gloss: 'I ask, demand', roots: ['αἰτε'], accept: ['i ask', 'ask', 'i demand', 'demand', 'ask for', 'request'] },
+    { id: 'aiteo', lemma: 'αἰτέω', pos: 'verb', gloss: 'I ask; demand', roots: ['αἰτε'], accept: ['i ask', 'ask', 'i demand', 'demand', 'ask for', 'request'] },
     { id: 'mallon', lemma: 'μᾶλλον', pos: 'adverb', gloss: 'more, rather', hook: 'With ἤ, ἤ means “than”: μᾶλλον ἤ, “rather than.”', accept: ['more', 'rather', 'all the more'] },
     { id: 'martyreo', lemma: 'μαρτυρέω', pos: 'verb', gloss: 'I bear witness, testify', roots: ['μαρτυρε'], hook: 'A martyr (μάρτυς) was first a witness.', accept: ['i bear witness', 'bear witness', 'i testify', 'testify', 'witness'] },
   ],

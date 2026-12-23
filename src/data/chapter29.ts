@@ -216,7 +216,7 @@ export const chapter29: Chapter = {
     { id: 'dokeo', lemma: 'δοκέω', pos: 'verb', gloss: 'I think, seem', roots: ['δοκ'], hook: 'Docetism taught that Jesus only seemed human.', accept: ['i think', 'think', 'i seem', 'seem', 'suppose', 'appear'] },
     { id: 'esthio', lemma: 'ἐσθίω', pos: 'verb', gloss: 'I eat', roots: ['ἐσθι', 'φαγ'], hook: 'Esophagus comes from its second aorist root *φαγ (ἔφαγον).', accept: ['i eat', 'eat'] },
     { id: 'pempo', lemma: 'πέμπω', pos: 'verb', gloss: 'I send', roots: ['πεμπ'], hook: 'In John, God is ὁ πέμψας με, “the one who sent me.”', accept: ['i send', 'send'] },
-    { id: 'phero', lemma: 'φέρω', pos: 'verb', gloss: 'I carry, bear, lead', roots: ['φερ', 'οἰ', 'ἐνεχ'], hook: 'Christopher, “Christ-bearer.”', accept: ['i carry', 'carry', 'i bear', 'bear', 'i lead', 'lead', 'bring', 'i bring'] },
+    { id: 'phero', lemma: 'φέρω', pos: 'verb', gloss: 'I carry, bear, produce', roots: ['φερ', 'οἰ', 'ἐνεχ'], hook: 'Christopher, “Christ-bearer.”', accept: ['i carry', 'carry', 'i bear', 'bear', 'i lead', 'lead', 'bring', 'i bring', 'produce', 'i produce'] },
   ],
   paradigms: [],
   participleUses: USES,

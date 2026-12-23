@@ -188,8 +188,8 @@ export const chapter32: Chapter = {
   short: 'Infinitive',
   topics: ['infinitive'],
   vocab: [
-    { id: 'dikaios', lemma: 'δίκαιος', lexical: 'δίκαιος, -αία, -αιον', pos: 'adjective', gloss: 'right, just, righteous', hook: 'The adjective of δικαιοσύνη, “righteousness.”', accept: ['right', 'just', 'righteous', 'upright'] },
-    { id: 'mello', lemma: 'μέλλω', pos: 'verb', gloss: 'I am about to', hook: 'It takes an infinitive: μέλλει ἔρχεσθαι, “he is about to come.”', accept: ['i am about to', 'am about to', 'about to', 'i intend', 'intend', 'be about to'] },
+    { id: 'dikaios', lemma: 'δίκαιος', lexical: 'δίκαιος, -αία, -αιον', pos: 'adjective', gloss: 'right, just, righteous', roots: ['δικαιο'], hook: 'The adjective of δικαιοσύνη, “righteousness.”', accept: ['right', 'just', 'righteous', 'upright'] },
+    { id: 'mello', lemma: 'μέλλω', pos: 'verb', gloss: 'I am about to', roots: ['μελλε'], hook: 'It takes an infinitive: μέλλει ἔρχεσθαι, “he is about to come.”', accept: ['i am about to', 'am about to', 'about to', 'i intend', 'intend', 'be about to'] },
   ],
   paradigms: [],
   infinitives: { verbs: VERBS, items: ITEMS },

@@ -199,8 +199,8 @@ export const chapter33: Chapter = {
   short: 'Imperative',
   topics: ['imperative'],
   vocab: [
-    { id: 'apollymi', lemma: 'ἀπόλλυμι', pos: 'verb', gloss: 'active: I destroy, kill; middle: I perish, die', hook: 'Apollyon, the destroyer (Rev 9:11).', accept: ['i destroy', 'destroy', 'kill', 'i kill', 'perish', 'i perish', 'die', 'lose', 'i lose'] },
-    { id: 'apolyo', lemma: 'ἀπολύω', pos: 'verb', gloss: 'I release', hook: 'ἀπό + λύω, “loose away”: release, send away, divorce.', accept: ['i release', 'release', 'send away', 'dismiss', 'set free', 'let go'] },
+    { id: 'apollymi', lemma: 'ἀπόλλυμι', pos: 'verb', gloss: 'active: I destroy, kill; middle: I perish, die', prefix: 'ἀπό', roots: ['ὀλ'], hook: 'Apollyon, the destroyer (Rev 9:11).', accept: ['i destroy', 'destroy', 'kill', 'i kill', 'perish', 'i perish', 'die', 'lose', 'i lose'] },
+    { id: 'apolyo', lemma: 'ἀπολύω', pos: 'verb', gloss: 'I release', prefix: 'ἀπό', roots: ['λυ'], hook: 'ἀπό + λύω, “loose away”: release, send away, divorce.', accept: ['i release', 'release', 'send away', 'dismiss', 'set free', 'let go'] },
     { id: 'eite', lemma: 'εἴτε', pos: 'conjunction', gloss: 'if, whether', hook: 'Usually doubled: εἴτε … εἴτε, “whether … or.”', accept: ['if', 'whether', 'whether or'] },
   ],
   paradigms: [],

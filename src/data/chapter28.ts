@@ -221,8 +221,8 @@ export const chapter28: Chapter = {
   topics: ['ptcAorist'],
   vocab: [
     { id: 'aspazomai', lemma: 'ἀσπάζομαι', pos: 'verb', gloss: 'I greet, salute', roots: ['ἀσπαδ'], hook: 'Paul’s letters end with it: ἀσπάσασθε, “greet!”', accept: ['i greet', 'greet', 'i salute', 'salute', 'welcome'] },
-    { id: 'grammateus', lemma: 'γραμματεύς', lexical: 'γραμματεύς, -έως, ὁ', pos: 'noun', gloss: 'scribe', roots: ['γραμματευ'], hook: 'Grammar: a scribe’s trade was letters (γράμμα).', accept: ['scribe', 'scribes', 'teacher of the law', 'secretary'] },
-    { id: 'ephe', lemma: 'ἔφη', pos: 'verb', gloss: 'he/she/it was saying, said', hook: 'The 3rd singular of φημί, imperfect or second aorist; this one form occurs 43 times.', accept: ['he said', 'said', 'she said', 'it said', 'he was saying', 'was saying', 'says'] },
+    { id: 'grammateus', lemma: 'γραμματεύς', lexical: 'γραμματεύς, -έως, ὁ', pos: 'noun', gloss: 'scribe', roots: ['γραμματευ̯'], hook: 'Grammar: a scribe’s trade was letters (γράμμα).', accept: ['scribe', 'scribes', 'teacher of the law', 'secretary'] },
+    { id: 'ephe', lemma: 'ἔφη', pos: 'verb', gloss: 'he/she/it was saying; he/she/it said', hook: 'The 3rd singular of φημί, imperfect or second aorist; this one form occurs 43 times.', accept: ['he said', 'said', 'she said', 'it said', 'he was saying', 'was saying', 'says', 'he/she/it was saying', 'he/she/it said', 'she was saying', 'it was saying'] },
     { id: 'hieron', lemma: 'ἱερόν', lexical: 'ἱερόν, -οῦ, τό', pos: 'noun', gloss: 'temple', roots: ['ἱερο'], hook: 'ἱερός “holy”: hieroglyphics are “sacred carvings.”', accept: ['temple', 'temple courts', 'sanctuary'] },
     { id: 'krazo', lemma: 'κράζω', pos: 'verb', gloss: 'I cry out, call out', roots: ['κραγ'], hook: 'Its stem is κραγ, not a dental: ἔκραξα, κέκραγα.', accept: ['i cry out', 'cry out', 'i call out', 'call out', 'shout', 'i shout', 'cry'] },
     { id: 'ouchi', lemma: 'οὐχί', pos: 'adverb', gloss: 'not', hook: 'A strengthened οὐ; in a question it expects “yes.”', accept: ['not', 'no'] },

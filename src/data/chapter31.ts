@@ -218,8 +218,8 @@ export const chapter31: Chapter = {
   short: 'Subjunctive',
   topics: ['subjunctive'],
   vocab: [
-    { id: 'lithos', lemma: 'λίθος', lexical: 'λίθος, -ου, ὁ', pos: 'noun', gloss: 'stone', hook: 'Lithography was first printed from stone.', accept: ['stone', 'rock'] },
-    { id: 'toioutos', lemma: 'τοιοῦτος', lexical: 'τοιοῦτος, -αύτη, -οῦτον', pos: 'adjective', gloss: 'such, of such a kind', hook: 'Declined like οὗτος with τοι- in front: τοιαύτη, τοιοῦτο(ν).', accept: ['such', 'of such a kind', 'such a', 'like this'] },
+    { id: 'lithos', lemma: 'λίθος', lexical: 'λίθος, -ου, ὁ', pos: 'noun', gloss: 'stone', roots: ['λιθο'], hook: 'Lithography was first printed from stone.', accept: ['stone', 'rock'] },
+    { id: 'toioutos', lemma: 'τοιοῦτος', lexical: 'τοιοῦτος, -αύτη, -οῦτον', pos: 'adjective', gloss: 'such, of such a kind', roots: ['τοιουτο'], hook: 'Declined like οὗτος with τοι- in front: τοιαύτη, τοιοῦτο(ν).', accept: ['such', 'of such a kind', 'such a', 'like this'] },
   ],
   paradigms: [],
   present: { verbs: VERBS, verses: VERSES },

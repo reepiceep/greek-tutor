@@ -227,7 +227,7 @@ export const chapter30: Chapter = {
   topics: ['ptcPerfect'],
   vocab: [
     { id: 'mede', lemma: 'μηδέ', pos: 'conjunction', gloss: 'but not, nor, not even', hook: 'μή + δέ, as οὐδέ is οὐ + δέ; used where μή would be.', accept: ['but not', 'nor', 'not even', 'and not', 'neither'] },
-    { id: 'presbyteros', lemma: 'πρεσβύτερος', lexical: 'πρεσβύτερος, -α, -ον', pos: 'adjective', gloss: 'elder', roots: ['πρεσβυτερο'], hook: 'Presbyterian: a church led by elders.', accept: ['elder', 'older', 'elders', 'older man'] },
+    { id: 'presbyteros', lemma: 'πρεσβύτερος', lexical: 'πρεσβύτερος, -α, -ον', pos: 'adjective', gloss: 'elder; older', roots: ['πρεσβυτερο'], hook: 'Presbyterian: a church led by elders.', accept: ['elder', 'older', 'elders', 'older man'] },
   ],
   paradigms: [],
   participles: { verbs: VERBS, verses: VERSES },

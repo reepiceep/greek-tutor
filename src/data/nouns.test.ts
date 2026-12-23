@@ -11,9 +11,9 @@ describe('noun lexical forms', () => {
       for (const w of ch.vocab.filter((v) => v.pos === 'noun')) {
         const parts = w.lexical?.split(', ') ?? []
         expect(parts[0], `${w.lemma}: lexical starts with the lemma`).toBe(w.lemma)
-        // Ἱεροσόλυμα is a plural noun: τά.
+        // Ἱεροσόλυμα is a plural noun, τά; Mounce lists it without a genitive.
         expect(['ὁ', 'ἡ', 'τό', 'τά'], `${w.lemma}: ends with the article`).toContain(parts.at(-1))
-        expect(parts.length, `${w.lemma}: has a genitive`).toBe(INDECLINABLE.has(w.lemma) ? 2 : 3)
+        expect(parts.length, `${w.lemma}: has a genitive`).toBe(INDECLINABLE.has(w.lemma) || w.lemma === 'Ἱεροσόλυμα' ? 2 : 3)
       }
     }
   })
@@ -37,7 +37,7 @@ describe('adjective and pronoun lexical forms', () => {
     for (const ch of CHAPTERS) {
       for (const w of ch.vocab.filter((v) => v.pos === 'adjective')) {
         expect(w.lexical, `${w.lemma}: has a lexical form`).toBeTruthy()
-        if (w.lexical!.endsWith('(indeclinable)')) continue
+        if (w.lexical!.endsWith('(indeclinable)') || w.lemma === 'δύο') continue // δύο: one form for every gender
         const parts = w.lexical!.split(', ')
         expect(parts[0], w.lemma).toBe(w.lemma)
         expect(parts.length, `${w.lemma}: ${w.lexical}`).toBe(TWO_TERMINATION.has(w.lemma) ? 2 : 3)
