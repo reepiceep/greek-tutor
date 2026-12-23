@@ -30,7 +30,7 @@ describe('chapter 10 data', () => {
     for (const r of d.stems) {
       const gen = r.prompt.split(', ')[1].normalize('NFD').replace(/[̀-ͯ]/g, '')
       const stem = r.options[0].normalize('NFD').replace(/[̀-ͯ]/g, '')
-      // Abbreviated genitives like -ματος only give the ending, so compare endings.
+      // Abbreviated genitives like -ατος only give the ending, so compare endings.
       expect(stem.endsWith(gen.replace(/^-/, '').replace(/ος$/, '')), r.id).toBe(true)
     }
   })
@@ -79,7 +79,7 @@ describe('chapter 10 additions', () => {
   const words = (text: string) => text.split(/[\s,.·;]+/).filter(Boolean)
 
   it('extra charts match the vocabulary lexical forms', () => {
-    const lexical: Record<string, string> = { σῶμα: 'σῶμα, -ματος, τό', πνεῦμα: 'πνεῦμα, -ατος, τό', Σίμων: 'Σίμων, -ωνος, ὁ', τις: 'τις, τι', οὐδείς: 'οὐδείς, οὐδεμία, οὐδέν' }
+    const lexical: Record<string, string> = { σῶμα: 'σῶμα, -ατος, τό', πνεῦμα: 'πνεῦμα, -ατος, τό', Σίμων: 'Σίμων, -ωνος, ὁ', τις: 'τις, τι', οὐδείς: 'οὐδείς, οὐδεμία, οὐδέν' }
     for (const p of d.more ?? []) expect(p.lexical, p.lemma).toBe(lexical[p.lemma])
   })
 

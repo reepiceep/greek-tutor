@@ -256,12 +256,12 @@ const METER: DeclensionParadigm = {
 }
 
 const THELEMA: DeclensionParadigm = {
-  id: 'thelema', lemma: 'θέλημα', lexical: 'θέλημα, -ματος, τό', gloss: 'will', pattern: 'noun',
+  id: 'thelema', lemma: 'θέλημα', lexical: 'θέλημα, θελήματος, τό', gloss: 'will', pattern: 'noun',
   forms: { neuter: { sg: ['θέλημα', 'θελήματος', 'θελήματι', 'θέλημα'], pl: ['θελήματα', 'θελημάτων', 'θελήμασι(ν)', 'θελήματα'] } },
 }
 
 const CHARIS: DeclensionParadigm = {
-  id: 'charis', lemma: 'χάρις', lexical: 'χάρις, -ιτος, ἡ', gloss: 'grace', pattern: 'noun',
+  id: 'charis', lemma: 'χάρις', lexical: 'χάρις, χάριτος, ἡ', gloss: 'grace', pattern: 'noun',
   forms: { feminine: { sg: ['χάρις', 'χάριτος', 'χάριτι', 'χάριν'], pl: ['χάριτες', 'χαρίτων', 'χάρισι(ν)', 'χάριτας'] } },
 }
 
@@ -271,26 +271,26 @@ export const chapter11: Chapter = {
   short: 'Pronouns',
   topics: ['pronouns'],
   vocab: [
-    { id: 'adelphos', lemma: 'ἀδελφός', lexical: 'ἀδελφός, -οῦ, ὁ', pos: 'noun', gloss: 'brother', hook: 'Philadelphia: the city of “brotherly love.”', accept: ['brother'] },
+    { id: 'adelphos', lemma: 'ἀδελφός', lexical: 'ἀδελφός, -οῦ, ὁ', pos: 'noun', gloss: 'brother', roots: ['ἀδελφο'], hook: 'Philadelphia: the city of “brotherly love.”', accept: ['brother'] },
     { id: 'an', lemma: 'ἄν', pos: 'conjunction', gloss: 'untranslatable particle that makes a statement contingent', accept: ['untranslatable', 'particle', 'contingent', 'conditional', 'untranslatable particle'] },
-    { id: 'aner', lemma: 'ἀνήρ', lexical: 'ἀνήρ, ἀνδρός, ὁ', pos: 'noun', gloss: 'man, male, husband', hook: 'Android: “man-like”; philanderer.', accept: ['man', 'male', 'husband'] },
-    { id: 'ekklesia', lemma: 'ἐκκλησία', lexical: 'ἐκκλησία, -ας, ἡ', pos: 'noun', gloss: 'a church, (the) Church, assembly, congregation', hook: 'Ecclesiastical: to do with the church.', accept: ['church', 'assembly', 'congregation'] },
-    { id: 'elpis', lemma: 'ἐλπίς', lexical: 'ἐλπίς, -ίδος, ἡ', pos: 'noun', gloss: 'hope', accept: ['hope'] },
+    { id: 'aner', lemma: 'ἀνήρ', lexical: 'ἀνήρ, ἀνδρός, ὁ', pos: 'noun', gloss: 'male, husband; man', roots: ['ἀνδρ'], hook: 'Android: “man-like”; philanderer.', accept: ['man', 'male', 'husband'] },
+    { id: 'ekklesia', lemma: 'ἐκκλησία', lexical: 'ἐκκλησία, -ας, ἡ', pos: 'noun', gloss: 'a church, (the) Church; assembly, congregation', roots: ['ἐκκλησια'], hook: 'Ecclesiastical: to do with the church.', accept: ['church', 'assembly', 'congregation', 'the church'] },
+    { id: 'elpis', lemma: 'ἐλπίς', lexical: 'ἐλπίς, -ίδος, ἡ', pos: 'noun', gloss: 'hope, expectation', roots: ['ἐλπιδ'], accept: ['hope', 'expectation'] },
     preposition('exo'),
     preposition('epi'),
-    { id: 'hemeis', lemma: 'ἡμεῖς', pos: 'pronoun', gloss: 'we (plural of ἐγώ)', accept: ['we'] },
-    { id: 'thelema', lemma: 'θέλημα', lexical: 'θέλημα, -ματος, τό', pos: 'noun', gloss: 'will, desire', accept: ['will', 'desire'] },
+    { id: 'hemeis', lemma: 'ἡμεῖς', pos: 'pronoun', gloss: 'we', accept: ['we'] },
+    { id: 'thelema', lemma: 'θέλημα', lexical: 'θέλημα, θελήματος, τό', pos: 'noun', gloss: 'will, desire', roots: ['θεληματ'], accept: ['will', 'desire'] },
     { id: 'ide', lemma: 'ἴδε', pos: 'adverb', gloss: 'See! Behold!', hook: 'Idea comes from the same root: “see.”', accept: ['see', 'behold', 'look'] },
     { id: 'idou', lemma: 'ἰδού', pos: 'adverb', gloss: 'See! Behold!', hook: 'Idea comes from the same root: “see.”', accept: ['see', 'behold', 'look'] },
-    { id: 'kalos', lemma: 'καλός', lexical: 'καλός, -ή, -όν', pos: 'adjective', gloss: 'beautiful, good', hook: 'Calligraphy: beautiful writing; kaleidoscope.', accept: ['beautiful', 'good', 'fine'] },
-    { id: 'meter', lemma: 'μήτηρ', lexical: 'μήτηρ, μητρός, ἡ', pos: 'noun', gloss: 'mother', hook: 'Metropolis: “mother city.”', accept: ['mother'] },
-    { id: 'oude', lemma: 'οὐδέ', pos: 'conjunction', gloss: 'and not, not even, neither, nor', accept: ['and not', 'not even', 'neither', 'nor'] },
-    { id: 'pater', lemma: 'πατήρ', lexical: 'πατήρ, πατρός, ὁ', pos: 'noun', gloss: 'father', hook: 'Patriarch: the father who rules.', accept: ['father'] },
-    { id: 'pistis', lemma: 'πίστις', lexical: 'πίστις, πίστεως, ἡ', pos: 'noun', gloss: 'faith, belief', accept: ['faith', 'belief', 'trust'] },
-    { id: 'hydor', lemma: 'ὕδωρ', lexical: 'ὕδωρ, ὕδατος, τό', pos: 'noun', gloss: 'water', hook: 'Hydrant, hydraulic, dehydrate.', accept: ['water'] },
-    { id: 'hymeis', lemma: 'ὑμεῖς', pos: 'pronoun', gloss: 'you (plural of σύ)', accept: ['you', 'you all', 'you (pl)', 'you plural'] },
-    { id: 'phos', lemma: 'φῶς', lexical: 'φῶς, φωτός, τό', pos: 'noun', gloss: 'light', hook: 'Photograph: “writing with light”; photon.', accept: ['light'] },
-    { id: 'charis', lemma: 'χάρις', lexical: 'χάρις, -ιτος, ἡ', pos: 'noun', gloss: 'grace, favor, kindness', hook: 'Charisma: a gift of grace; Eucharist: giving thanks.', accept: ['grace', 'favor', 'kindness'] },
+    { id: 'kalos', lemma: 'καλός', lexical: 'καλός, -ή, -όν', pos: 'adjective', gloss: 'good; beautiful', roots: ['καλο'], hook: 'Calligraphy: beautiful writing; kaleidoscope.', accept: ['beautiful', 'good', 'fine'] },
+    { id: 'meter', lemma: 'μήτηρ', lexical: 'μήτηρ, μητρός, ἡ', pos: 'noun', gloss: 'mother', roots: ['μητρ'], hook: 'Metropolis: “mother city.”', accept: ['mother'] },
+    { id: 'oude', lemma: 'οὐδέ', pos: 'conjunction', gloss: 'and not, not even; neither, nor', accept: ['and not', 'not even', 'neither', 'nor'] },
+    { id: 'pater', lemma: 'πατήρ', lexical: 'πατήρ, πατρός, ὁ', pos: 'noun', gloss: 'father', roots: ['πατρ'], hook: 'Patriarch: the father who rules.', accept: ['father'] },
+    { id: 'pistis', lemma: 'πίστις', lexical: 'πίστις, πίστεως, ἡ', pos: 'noun', gloss: 'faith, belief; trust; teaching', roots: ['πιστι̯'], accept: ['faith', 'belief', 'trust', 'teaching'] },
+    { id: 'hydor', lemma: 'ὕδωρ', lexical: 'ὕδωρ, ὕδατος, τό', pos: 'noun', gloss: 'water', roots: ['ὑδατ'], hook: 'Hydrant, hydraulic, dehydrate.', accept: ['water'] },
+    { id: 'hymeis', lemma: 'ὑμεῖς', pos: 'pronoun', gloss: 'you (plural)', accept: ['you', 'you all', 'you (pl)', 'you plural'] },
+    { id: 'phos', lemma: 'φῶς', lexical: 'φῶς, φωτός, τό', pos: 'noun', gloss: 'light', roots: ['φωτ'], hook: 'Photograph: “writing with light”; photon.', accept: ['light'] },
+    { id: 'charis', lemma: 'χάρις', lexical: 'χάρις, χάριτος, ἡ', pos: 'noun', gloss: 'grace, favor, kindness', roots: ['χαριτ'], hook: 'Charisma: a gift of grace; Eucharist: giving thanks.', accept: ['grace', 'favor', 'kindness'] },
     { id: 'hode', lemma: 'ὧδε', pos: 'adverb', gloss: 'here', accept: ['here'] },
   ],
   paradigms: [],

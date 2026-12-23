@@ -24,6 +24,7 @@ export function WordDetails({ word, audio = true, autoPlay = false }: Props) {
           {word.cases.map((c) => (
             <li key={c.case}><span className={`case-tag ${c.case}`}>{CASE_ABBR[c.case]}</span> {c.gloss}</li>
           ))}
+          {word.otherUse && <li><span className="case-tag">{word.otherUse.label}</span> {word.otherUse.gloss}</li>}
         </ul>
       ) : (
         <div className="gloss">{word.gloss}</div>

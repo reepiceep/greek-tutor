@@ -194,7 +194,7 @@ export const RECORDINGS: Record<string, Recording> = {
   'πλοῖον': { mounce: B + 'chpt14/words/ploion.mp3', modern: B + 'chpt14/modern/ploion.mp3' },
   'ψυχή': { mounce: B + 'chpt14/words/yuch.mp3', modern: B + 'chpt14/modern/yuch.mp3' },
   'ῥῆμα': { mounce: B + 'chpt14/words/hrhma.mp3', modern: B + 'chpt14/modern/hrhma.mp3' },
-  'τε': { mounce: B + 'chpt14/words/te.mp3', modern: B + 'chpt14/modern/te.mp3' },
+  'τέ': { mounce: B + 'chpt14/words/te.mp3', modern: B + 'chpt14/modern/te.mp3' },
   'θρόνος': { mounce: B + 'chpt14/words/qronos.mp3', modern: B + 'chpt14/modern/qronos.mp3' },
   // Chapter 16
   'ἀκούω': { mounce: B + 'chpt16/words/akouw.mp3', modern: B + 'chpt16/modern/akouw.mp3' },

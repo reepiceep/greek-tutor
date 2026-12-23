@@ -25,6 +25,7 @@ function normalizeEnglish(s: string): string {
   return s
     .toLowerCase()
     .replace(/[()."!?]/g, '')
+    .trim()
     .replace(/^(the|a|an) /, '')
     .replace(/\s+/g, ' ')
     .trim()

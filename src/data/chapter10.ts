@@ -11,7 +11,7 @@ const SARX: DeclensionParadigm = {
 }
 
 const ONOMA: DeclensionParadigm = {
-  id: 'onoma', lemma: 'ὄνομα', lexical: 'ὄνομα, -ματος, τό', gloss: 'name', pattern: 'noun',
+  id: 'onoma', lemma: 'ὄνομα', lexical: 'ὄνομα, -ατος, τό', gloss: 'name', pattern: 'noun',
   forms: { neuter: { sg: ['ὄνομα', 'ὀνόματος', 'ὀνόματι', 'ὄνομα'], pl: ['ὀνόματα', 'ὀνομάτων', 'ὀνόμασι(ν)', 'ὀνόματα'] } },
 }
 
@@ -102,10 +102,10 @@ const STEM_RULE = 'Drop the genitive singular ending -ος to find the stem; the
 
 const STEMS: RuleItem[] = [
   { id: 'sarx', prompt: 'σάρξ, σαρκός, ἡ', options: ['σαρκ', 'σαρ', 'σαρξ', 'σαρκο'], rule: STEM_RULE, gloss: 'flesh' },
-  { id: 'onoma', prompt: 'ὄνομα, -ματος, τό', options: ['ὀνοματ', 'ὀνομα', 'ὀνοματο', 'ὀνομ'], rule: STEM_RULE, gloss: 'name' },
-  { id: 'soma', prompt: 'σῶμα, -ματος, τό', options: ['σωματ', 'σωμα', 'σωματο', 'σωμ'], rule: STEM_RULE, gloss: 'body' },
-  { id: 'pneuma', prompt: 'πνεῦμα, -ματος, τό', options: ['πνευματ', 'πνευμα', 'πνευματο', 'πνευμ'], rule: STEM_RULE, gloss: 'spirit' },
-  { id: 'charis', prompt: 'χάρις, -ιτος, ἡ', options: ['χαριτ', 'χαρι', 'χαρις', 'χαριτο'], rule: STEM_RULE, gloss: 'grace' },
+  { id: 'onoma', prompt: 'ὄνομα, -ατος, τό', options: ['ὀνοματ', 'ὀνομα', 'ὀνοματο', 'ὀνομ'], rule: STEM_RULE, gloss: 'name' },
+  { id: 'soma', prompt: 'σῶμα, -ατος, τό', options: ['σωματ', 'σωμα', 'σωματο', 'σωμ'], rule: STEM_RULE, gloss: 'body' },
+  { id: 'pneuma', prompt: 'πνεῦμα, -ατος, τό', options: ['πνευματ', 'πνευμα', 'πνευματο', 'πνευμ'], rule: STEM_RULE, gloss: 'spirit' },
+  { id: 'charis', prompt: 'χάρις, χάριτος, ἡ', options: ['χαριτ', 'χαρι', 'χαρις', 'χαριτο'], rule: STEM_RULE, gloss: 'grace' },
   { id: 'elpis', prompt: 'ἐλπίς, -ίδος, ἡ', options: ['ἐλπιδ', 'ἐλπι', 'ἐλπις', 'ἐλπιδο'], rule: STEM_RULE, gloss: 'hope' },
   { id: 'nyx', prompt: 'νύξ, νυκτός, ἡ', options: ['νυκτ', 'νυξ', 'νυκ', 'νυκτο'], rule: STEM_RULE, gloss: 'night' },
   { id: 'pous', prompt: 'πούς, ποδός, ὁ', options: ['ποδ', 'που', 'πους', 'ποδο'], rule: STEM_RULE, gloss: 'foot' },
@@ -138,19 +138,19 @@ export const chapter10: Chapter = {
   topics: ['declension'],
   vocab: [
     { id: 'ei', lemma: 'εἰ', pos: 'conjunction', gloss: 'if', accept: ['if'] },
-    { id: 'ei-me', lemma: 'εἰ μή', pos: 'conjunction', gloss: 'except, if not', accept: ['except', 'if not', 'unless'] },
-    { id: 'heis', lemma: 'εἷς', lexical: 'εἷς, μία, ἕν', pos: 'adjective', gloss: 'one', hook: 'Hyphen comes from ὑφʼ ἕν, “under one” (joining two words into one).', accept: ['one'] },
+    { id: 'ei-me', lemma: 'εἰ μή', pos: 'conjunction', gloss: 'except; if not', accept: ['except', 'if not', 'unless'] },
+    { id: 'heis', lemma: 'εἷς', lexical: 'εἷς, μία, ἕν', pos: 'adjective', gloss: 'one', roots: ['ἑν', 'μια'], hook: 'Hyphen comes from ὑφʼ ἕν, “under one” (joining two words into one).', accept: ['one'] },
     { id: 'ede', lemma: 'ἤδη', pos: 'adverb', gloss: 'now, already', accept: ['now', 'already'] },
-    { id: 'onoma', lemma: 'ὄνομα', lexical: 'ὄνομα, -ματος, τό', pos: 'noun', gloss: 'name', hook: 'Anonymous (without a name), synonym, onomatopoeia.', accept: ['name'] },
-    { id: 'oudeis', lemma: 'οὐδείς', lexical: 'οὐδείς, οὐδεμία, οὐδέν', pos: 'adjective', gloss: 'no one, none, nothing', accept: ['no one', 'none', 'nothing', 'nobody'] },
-    { id: 'pas', lemma: 'πᾶς', lexical: 'πᾶς, πᾶσα, πᾶν', pos: 'adjective', gloss: 'singular: each, every; plural: all', hook: 'Pandemic (among all the people), panorama, pantheon.', accept: ['each', 'every', 'all', 'whole'] },
+    { id: 'onoma', lemma: 'ὄνομα', lexical: 'ὄνομα, -ατος, τό', pos: 'noun', gloss: 'name; reputation', roots: ['ὀνοματ'], hook: 'Anonymous (without a name), synonym, onomatopoeia.', accept: ['name', 'reputation'] },
+    { id: 'oudeis', lemma: 'οὐδείς', lexical: 'οὐδείς, οὐδεμία, οὐδέν', pos: 'adjective', gloss: 'no one, none, nothing', prefix: 'οὐ(δε)', roots: ['ἑν', 'μια'], accept: ['no one', 'none', 'nothing', 'nobody'] },
+    { id: 'pas', lemma: 'πᾶς', lexical: 'πᾶς, πᾶσα, πᾶν', pos: 'adjective', gloss: 'singular: each, every; plural: all', roots: ['παντ', 'πασα'], hook: 'Pandemic (among all the people), panorama, pantheon.', accept: ['each', 'every', 'all', 'whole'] },
     preposition('peri'),
-    { id: 'sarx', lemma: 'σάρξ', lexical: 'σάρξ, σαρκός, ἡ', pos: 'noun', gloss: 'flesh, body', hook: 'Sarcophagus: “flesh-eating” stone coffin; sarcasm: tearing the flesh.', accept: ['flesh', 'body'] },
+    { id: 'sarx', lemma: 'σάρξ', lexical: 'σάρξ, σαρκός, ἡ', pos: 'noun', gloss: 'flesh; body', roots: ['σαρκ'], hook: 'Sarcophagus: “flesh-eating” stone coffin; sarcasm: tearing the flesh.', accept: ['flesh', 'body'] },
     preposition('syn'),
-    { id: 'soma', lemma: 'σῶμα', lexical: 'σῶμα, -ματος, τό', pos: 'noun', gloss: 'body', hook: 'Psychosomatic: of mind and body.', accept: ['body'] },
-    { id: 'teknon', lemma: 'τέκνον', lexical: 'τέκνον, -ου, τό', pos: 'noun', gloss: 'child, descendant', accept: ['child', 'descendant'] },
-    { id: 'tis-q', lemma: 'τίς', lexical: 'τίς, τί', pos: 'pronoun', gloss: 'who? what? which? why?', accept: ['who', 'what', 'which', 'why'] },
-    { id: 'tis-i', lemma: 'τις', lexical: 'τις, τι', pos: 'pronoun', gloss: 'someone/thing, a certain one/thing, anyone/thing', accept: ['someone', 'something', 'anyone', 'anything', 'a certain one', 'a certain thing', 'certain'] },
+    { id: 'soma', lemma: 'σῶμα', lexical: 'σῶμα, -ατος, τό', pos: 'noun', gloss: 'body', roots: ['σωματ'], hook: 'Psychosomatic: of mind and body.', accept: ['body'] },
+    { id: 'teknon', lemma: 'τέκνον', lexical: 'τέκνον, -ου, τό', pos: 'noun', gloss: 'child; descendant', roots: ['τεκνο'], accept: ['child', 'descendant'] },
+    { id: 'tis-q', lemma: 'τίς', lexical: 'τίς, τί', pos: 'pronoun', gloss: 'who? what? which? why?', roots: ['τιν'], accept: ['who', 'what', 'which', 'why'] },
+    { id: 'tis-i', lemma: 'τις', lexical: 'τις, τι', pos: 'pronoun', gloss: 'someone/thing; certain one/thing; anyone/thing', roots: ['τιν'], accept: ['someone', 'something', 'anyone', 'anything', 'a certain one', 'a certain thing', 'certain', 'someone/thing', 'certain one/thing', 'anyone/thing', 'certain one', 'certain thing'] },
   ],
   paradigms: [],
   thirdDeclension: {

@@ -19,9 +19,11 @@ export interface VocabWord {
   gloss: string
   accept: string[]
   cases?: CaseUse[]
+  /** What a preposition means when it isn't one: ἕως as a conjunction, “until.” */
+  otherUse?: { label: string; gloss: string }
   /** The root(s) in BBG's vocabulary lists, without the asterisk: λαμβάνω → λαβ; several when its tenses use different roots. */
   roots?: string[]
-  /** For a compound verb, the preposition in front of the root: ἀποθνῄσκω → ἀπό + *θαν. */
+  /** What stands in front of the root in a compound: ἀποθνῄσκω → ἀπό + *θαν, οὐδείς → οὐ(δε) + *ἑν, *μια. */
   prefix?: string
   /** A memory hook, usually an English word built from it (ὑπό → hypodermic). */
   hook?: string

@@ -229,7 +229,7 @@ export const chapter24: Chapter = {
   topics: ['passive'],
   vocab: [
     { id: 'ago', lemma: 'ἄγω', pos: 'verb', gloss: 'I lead, bring, arrest', roots: ['ἀγ'], hook: 'The verb inside συνάγω (gather together) and συναγωγή.', accept: ['i lead', 'lead', 'i bring', 'bring', 'i arrest', 'arrest', 'go'] },
-    { id: 'haima', lemma: 'αἷμα', lexical: 'αἷμα, -ματος, τό', pos: 'noun', gloss: 'blood', roots: ['αἱματ'], hook: 'Hematology, anemia (“bloodless”).', accept: ['blood'] },
+    { id: 'haima', lemma: 'αἷμα', lexical: 'αἷμα, -ατος, τό', pos: 'noun', gloss: 'blood', roots: ['αἱματ'], hook: 'Hematology, anemia (“bloodless”).', accept: ['blood'] },
     { id: 'hekastos', lemma: 'ἕκαστος', lexical: 'ἕκαστος, -η, -ον', pos: 'adjective', gloss: 'each, every', roots: ['ἑκαστο'], accept: ['each', 'every', 'each one', 'every one'] },
     { id: 'himation', lemma: 'ἱμάτιον', lexical: 'ἱμάτιον, -ου, τό', pos: 'noun', gloss: 'garment', roots: ['ἱματιο'], hook: 'The himation was a Greek cloak worn over the tunic.', accept: ['garment', 'cloak', 'robe', 'clothing', 'clothes'] },
     { id: 'oros', lemma: 'ὄρος', lexical: 'ὄρος, ὄρους, τό', pos: 'noun', gloss: 'mountain, hill', roots: ['ὀρο'], hook: 'Orography: the study of mountains.', accept: ['mountain', 'hill', 'mount'] },

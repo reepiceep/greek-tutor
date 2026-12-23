@@ -5,7 +5,7 @@ import type { D3Reading, DeclensionParadigm, RuleItem } from './types'
 
 export const MORE_D3: DeclensionParadigm[] = [
   {
-    id: 'soma', lemma: 'σῶμα', lexical: 'σῶμα, -ματος, τό', gloss: 'body', pattern: 'noun',
+    id: 'soma', lemma: 'σῶμα', lexical: 'σῶμα, -ατος, τό', gloss: 'body', pattern: 'noun',
     forms: { neuter: { sg: ['σῶμα', 'σώματος', 'σώματι', 'σῶμα'], pl: ['σώματα', 'σωμάτων', 'σώμασι(ν)', 'σώματα'] } },
   },
   {
@@ -253,11 +253,11 @@ export const D3_FORMS: RuleItem[] = [
   { id: 'case-ten-sarka', prompt: 'τὴν σάρκα', ask: CASE, english: true, options: ['accusative singular', 'nominative plural', 'genitive singular', 'dative singular'], rule: 'τήν is accusative singular: -α is the 3rd-declension accusative singular, not a neuter plural.' },
   { id: 'case-ta-onomata', prompt: 'τὰ ὀνόματα', ask: CASE, english: true, options: ['nominative or accusative plural', 'accusative singular', 'genitive plural', 'dative singular'], rule: 'τά is nominative or accusative plural neuter.' },
   { id: 'case-tois-somasin', prompt: 'τοῖς σώμασιν', ask: CASE, english: true, options: ['dative plural', 'dative singular', 'accusative plural', 'genitive plural'], rule: 'τοῖς is dative plural: σωματ + σι(ν) → σώμασι(ν), the τ dropping before σ.' },
-  { id: 'gender-onoma', prompt: 'ὄνομα, -ματος', ask: GENDER, english: true, options: ['neuter', 'masculine', 'feminine'], gloss: 'name', rule: 'Nouns in -μα are always neuter: τὸ ὄνομα.' },
+  { id: 'gender-onoma', prompt: 'ὄνομα, -ατος', ask: GENDER, english: true, options: ['neuter', 'masculine', 'feminine'], gloss: 'name', rule: 'Nouns in -μα are always neuter: τὸ ὄνομα.' },
   { id: 'gender-pneuma', prompt: 'πνεῦμα, -ατος', ask: GENDER, english: true, options: ['neuter', 'masculine', 'feminine'], gloss: 'spirit', rule: 'Nouns in -μα are always neuter: τὸ πνεῦμα. (The grammatical gender says nothing about who the Spirit is.)' },
   { id: 'gender-sarx', prompt: 'σάρξ, σαρκός', ask: GENDER, english: true, options: ['feminine', 'masculine', 'neuter'], gloss: 'flesh', rule: 'ἡ σάρξ: nothing in the form tells you, so learn the article with the word.' },
   { id: 'gender-simon', prompt: 'Σίμων, -ωνος', ask: GENDER, english: true, options: ['masculine', 'feminine', 'neuter'], gloss: 'Simon', rule: 'ὁ Σίμων: a man’s name.' },
-  { id: 'gender-soma', prompt: 'σῶμα, -ματος', ask: GENDER, english: true, options: ['neuter', 'masculine', 'feminine'], gloss: 'body', rule: 'Nouns in -μα are always neuter: τὸ σῶμα.' },
+  { id: 'gender-soma', prompt: 'σῶμα, -ατος', ask: GENDER, english: true, options: ['neuter', 'masculine', 'feminine'], gloss: 'body', rule: 'Nouns in -μα are always neuter: τὸ σῶμα.' },
 ]
 
 const PAS_RULES = {

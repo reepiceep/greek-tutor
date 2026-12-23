@@ -111,6 +111,7 @@ export const PREPOSITIONS: VocabWord[] = [
     id: 'exo', lemma: 'ἔξω', chapter: 11, pos: 'preposition',
     hook: 'Exoskeleton: a skeleton on the outside.',
     gloss: 'adverb: without; prep (gen): outside',
+    otherUse: { label: 'adv', gloss: 'without' },
     cases: [{ case: 'genitive', gloss: 'outside', accept: ['outside', 'outside of'] }],
     accept: ['outside', 'outside of', 'without'],
   },
@@ -118,7 +119,8 @@ export const PREPOSITIONS: VocabWord[] = [
     id: 'heos', lemma: 'ἕως', chapter: 12, pos: 'preposition',
     hook: 'Think “how far”: as far as, until.',
     gloss: 'conj: until; prep (gen): as far as',
-    cases: [{ case: 'genitive', gloss: 'as far as, until', accept: ['as far as', 'until'] }],
+    otherUse: { label: 'conj', gloss: 'until' },
+    cases: [{ case: 'genitive', gloss: 'as far as', accept: ['as far as', 'until'] }],
     accept: ['as far as', 'until'],
   },
   {
