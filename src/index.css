@@ -658,6 +658,7 @@ button.all-practice:hover { text-decoration: underline; }
 @media (max-width: 700px) { .reference .hook-col { display: none; } }
 
 /* Memory hooks under a word's meaning */
+.word-root { margin-top: 4px; font-size: 0.95rem; }
 .word-hook { margin: 6px 0 0; max-width: 34em; font-size: 0.9rem; font-style: italic; color: var(--muted); line-height: 1.4; }
 .hook-label {
   margin-right: 6px; padding: 1px 7px; border-radius: 999px; background: var(--accent-soft); color: var(--accent);

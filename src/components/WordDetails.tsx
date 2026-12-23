@@ -28,6 +28,11 @@ export function WordDetails({ word, audio = true, autoPlay = false }: Props) {
       ) : (
         <div className="gloss">{word.gloss}</div>
       )}
+      {word.roots && (
+        <div className="word-root">
+          <span className="muted">{word.roots.length > 1 ? 'Roots' : 'Root'}</span> <span className="greek">{word.prefix && `${word.prefix} + `}{word.roots.map((r) => `*${r}`).join(', ')}</span>
+        </div>
+      )}
       {word.hook && <p className="word-hook"><span className="hook-label">Remember</span>{word.hook}</p>}
     </div>
   )

@@ -19,6 +19,10 @@ export interface VocabWord {
   gloss: string
   accept: string[]
   cases?: CaseUse[]
+  /** The root(s) in BBG's vocabulary lists, without the asterisk: λαμβάνω → λαβ; several when its tenses use different roots. */
+  roots?: string[]
+  /** For a compound verb, the preposition in front of the root: ἀποθνῄσκω → ἀπό + *θαν. */
+  prefix?: string
   /** A memory hook, usually an English word built from it (ὑπό → hypodermic). */
   hook?: string
 }
