@@ -12,7 +12,7 @@ We don't copy any book's wording or exercises. Verses come from the SBLGNT (chec
   - chapter 10 (`b64ed1a`);
   - chapter 11 (`357ca38`);
   - chapter 12 (`fd48dab`);
-  - chapter 13 (built 2026-09-28, not yet committed).
+  - chapter 13 (`5a42292`).
 - **Not reviewed yet:** chapters 14–36, and chapters 4 and 6 (vocabulary only). Chapters 1–3 (alphabet) still aren't in the app; chapter 5 is skipped by choice.
 - **The routine per chapter:**
   1. Read Mounce's chapter, the workbook exercise, and the relevant part of Merkle & Plummer in Logos (limited view mode).

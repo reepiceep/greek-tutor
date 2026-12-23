@@ -12,6 +12,7 @@ import { DrillLayout, KeyHelp, MissedList, RoundProgress } from './SidePanel'
 import { ChapterRange } from './ChapterRange'
 import { PARTS_OF_SPEECH, type Range, chaptersIn, countByPos, vocabPool } from '../lib/vocabQuiz'
 import { playWord, recordingFor } from '../lib/audio'
+import { type MissedCard, loadDeck, saveDeck } from '../lib/deckSession'
 
 interface Card {
   word: VocabWord
@@ -68,6 +69,36 @@ function buildDeck(chapters: Chapter[], choice: DirChoice, split: boolean, types
   return rankWeakest([...cards, ...(forms ? formCards(chapters, dirs, types) : [])], cardId)
 }
 
+/** Identifies one card within a deck, to save the deck's order and find its cards again. */
+const cardKey = (c: Card) => `${c.chapter}:${missKey(c)}:${c.dir}`
+
+const optionsKey = (types: PartOfSpeech[], split: boolean, forms: boolean) => JSON.stringify([[...types].sort(), split, forms])
+
+interface Round { choice: DirChoice; range: Range; deck: Card[]; known: number; missed: MissedCard[]; resumed: boolean }
+
+/** The deck left unfinished in this chapter, or a new one if there is none or it no longer matches the deck options. */
+function openRound(chapter: Chapter, split: boolean, filter: PartOfSpeech[], forms: boolean): Round {
+  const saved = loadDeck(chapter.number)
+  if (saved) {
+    const chapters = chaptersIn(saved.range)
+    const counts = countByPos(chapters)
+    const types = filter.filter((t) => counts[t])
+    const fresh = buildDeck(chapters, saved.dir, split, types, forms)
+    const byKey = new Map(fresh.map((c) => [cardKey(c), c]))
+    const deck = saved.cards.flatMap((k) => byKey.get(k) ?? [])
+    // Every saved card must still exist and the total must agree, or the chapter's words have changed since.
+    if (deck.length && saved.options === optionsKey(types, split, forms)
+      && deck.length === saved.cards.length && deck.length + saved.known === fresh.length) {
+      return { choice: saved.dir, range: saved.range, deck, known: saved.known, missed: saved.missed, resumed: true }
+    }
+  }
+  const counts = countByPos([chapter])
+  return {
+    choice: 'g2e', range: [chapter.number, chapter.number], known: 0, missed: [], resumed: false,
+    deck: buildDeck([chapter], 'g2e', split, filter.filter((t) => counts[t]), forms),
+  }
+}
+
 /** The back of a single preposition + case card: that case's meaning, with the other cases for comparison. */
 function CaseCardBack({ word, use }: { word: VocabWord; use: CaseUse }) {
   const others = (word.cases ?? []).filter((c) => c.case !== use.case)
@@ -87,24 +118,36 @@ function CaseCardBack({ word, use }: { word: VocabWord; use: CaseUse }) {
 
 export function Flashcards({ chapter }: { chapter: Chapter }) {
   const { settings } = useProgress()
-  const [choice, setChoice] = useState<DirChoice>('g2e')
-  const [range, setRange] = useState<Range>([chapter.number, chapter.number])
-  const chapters = chaptersIn(range)
-  const multiChapter = chapters.length > 1
   const split = !!settings.splitPrepositions
   const paradigmCards = settings.paradigmCards !== false
+  const [opened] = useState(() => openRound(chapter, split, settings.flashcardTypes ?? [], paradigmCards))
+  const [choice, setChoice] = useState<DirChoice>(opened.choice)
+  const [range, setRange] = useState<Range>(opened.range)
+  const chapters = chaptersIn(range)
+  const multiChapter = chapters.length > 1
   const allUses = chapters.flatMap(caseUses)
   const counts = countByPos(chapters)
   // A remembered filter only keeps the types these chapters have; none left means every word.
   const types = (settings.flashcardTypes ?? []).filter((t) => counts[t])
   const hasPrepositions = allUses.length > 0 && (!types.length || types.includes('preposition'))
-  const [deck, setDeck] = useState<Card[]>(() => buildDeck([chapter], 'g2e', split, types, paradigmCards))
+  const [deck, setDeck] = useState<Card[]>(opened.deck)
   const showFormsToggle = hasParadigms(chapters) && (!types.length || types.includes('verb'))
   const [flipped, setFlipped] = useState(false)
   // Counts grades, so each new card (even the same word coming round again) slides in.
   const [turn, setTurn] = useState(0)
-  const [known, setKnown] = useState(0)
-  const [missed, setMissed] = useState<{ key: string; greek: string; gloss: string }[]>([])
+  const [known, setKnown] = useState(opened.known)
+  const [missed, setMissed] = useState<MissedCard[]>(opened.missed)
+  // Until the next answer, say that this is the deck from last time.
+  const [resumed, setResumed] = useState(opened.resumed)
+  const started = known > 0 || missed.length > 0
+
+  // Remember the deck after every answer. A finished or untouched one is forgotten, so the next visit deals a new one.
+  const options = optionsKey(types, split, paradigmCards)
+  useEffect(() => {
+    saveDeck(chapter.number, started && deck.length
+      ? { dir: choice, range, options, cards: deck.map(cardKey), known, missed }
+      : undefined)
+  }, [chapter.number, started, deck, choice, range, options, known, missed])
 
   const restart = (c: DirChoice, splitCards = split, r = range, t = settings.flashcardTypes ?? [], forms = paradigmCards) => {
     const rangeCounts = countByPos(chaptersIn(r))
@@ -114,6 +157,7 @@ export function Flashcards({ chapter }: { chapter: Chapter }) {
     setFlipped(false)
     setKnown(0)
     setMissed([])
+    setResumed(false)
   }
 
   const card = deck[0]
@@ -134,6 +178,7 @@ export function Flashcards({ chapter }: { chapter: Chapter }) {
 
   const grade = (gotIt: boolean) => {
     record(cardId(card), gotIt)
+    setResumed(false)
     setFlipped(false)
     setTurn((t) => t + 1)
     if (gotIt) {
@@ -227,6 +272,12 @@ export function Flashcards({ chapter }: { chapter: Chapter }) {
             <span className="deck-count">{known} known · {deck.length} to go</span>
             {multiChapter && <span className="review-tag"><span className="deck-count"> · </span>Ch {card.chapter}</span>}
           </p>
+          {started && (
+            <p className="muted small deck-resume">
+              {resumed && <span role="status">Picked up where you left off.</span>}
+              <button type="button" className="link" onClick={() => restart(choice)}>Start over</button>
+            </p>
+          )}
           <button key={turn} className={`flashcard ${flipped ? 'flipped' : ''}`} onClick={() => setFlipped((f) => !f)}>
             {!flipped ? (
               card.form
@@ -302,7 +353,7 @@ export function Flashcards({ chapter }: { chapter: Chapter }) {
 }
 
 /** Beside the card on wide screens: the deck so far (cards you missed and haven't got yet are red), misses, keys. */
-function DeckPanel({ deck, known, missed }: { deck: Card[]; known: number; missed: { key: string; greek: string; gloss: string }[] }) {
+function DeckPanel({ deck, known, missed }: { deck: Card[]; known: number; missed: MissedCard[] }) {
   const missedKeys = new Set(missed.map((m) => m.key))
   return (
     <>

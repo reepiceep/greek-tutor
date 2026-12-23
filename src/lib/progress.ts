@@ -1,5 +1,6 @@
 import { useSyncExternalStore } from 'react'
 import type { PartOfSpeech } from '../data/types'
+import { clearDecks } from './deckSession'
 
 // Per-item progress using Leitner boxes (1 = new/missed … 7 = long-term).
 // A correct answer moves an item up a box; a miss sends it back to box 1.
@@ -179,6 +180,7 @@ export function markLessonSeen(id: string) {
 }
 
 export function resetProgress() {
+  clearDecks()
   commit({ ...state, items: {}, tests: [], bests: {}, daily: { streak: 0, best: 0 } })
 }
 

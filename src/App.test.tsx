@@ -377,6 +377,57 @@ it('flashcards can be filtered to one or more parts of speech, and the filter is
   expect(words()).toBe(all)
 })
 
+it('flashcards keep your place when you leave the screen, switch chapter or reload', () => {
+  localStorage.clear()
+  const first = render(<App />)
+  pickChapter(8)
+  nav('Flashcards')
+  tab('English → Greek')
+  const front = () => document.querySelector('.flashcard')!.textContent
+  const grade = (label: string) => {
+    fireEvent.click(document.querySelector('.flashcard')!)
+    fireEvent.click(screen.getByText(label, { exact: false, selector: '.grade-bar button' }))
+  }
+  expect(screen.queryByText('Start over')).toBeNull()
+  const missedFront = front()
+  grade('Missed it')
+  grade('Got it')
+  grade('Got it')
+  const next = front()
+  const samePlace = () => {
+    expect(front()).toBe(next)
+    expect(screen.getByText(/^2 known · 24 to go$/)).toBeTruthy()
+    expect(screen.getByText('English → Greek', { selector: '.seg button' }).className).toBe('on')
+    expect(document.querySelectorAll('.side-missed li')).toHaveLength(1)
+    expect(screen.getByText('Picked up where you left off.')).toBeTruthy()
+  }
+  nav('Vocab quiz')
+  nav('Flashcards')
+  samePlace()
+  pickChapter(9)
+  nav('Flashcards')
+  expect(screen.queryByText('Start over')).toBeNull()
+  pickChapter(8)
+  nav('Flashcards')
+  samePlace()
+  first.unmount()
+  render(<App />)
+  nav('Flashcards')
+  samePlace()
+  // The missed card is still waiting at the end of the deck.
+  for (let i = 0; i < 23; i++) grade('Got it')
+  expect(front()).toBe(missedFront)
+  fireEvent.click(screen.getByText('Start over'))
+  expect(screen.getByText(/^0 known · 26 to go$/)).toBeTruthy()
+  // A finished deck isn't resumed: the next visit deals a new one.
+  for (let i = 0; i < 26; i++) grade('Got it')
+  expect(screen.getByText('Deck complete')).toBeTruthy()
+  nav('Home')
+  nav('Flashcards')
+  expect(screen.getByText(/0 known · 26 to go/)).toBeTruthy()
+  expect(screen.queryByText('Start over')).toBeNull()
+})
+
 it('flashcards can split prepositions into one card per case', () => {
   render(<App />)
   pickChapter(8)
