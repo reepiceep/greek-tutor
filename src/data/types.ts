@@ -831,6 +831,10 @@ export interface PresentVerb {
   mood?: 'subjunctive'
   /** A compound verb's preposition as it appears before the augment (συν, ἐξ, περι): the accent can't go back past it. */
   prefix?: string
+  /** The chapter's model verbs: practice covers all their forms before the other verbs', and progress counts that core. */
+  core?: boolean
+  /** An imperfect that English puts in the simple past (εἶχον, “I had”); `slots` limits it to some persons (ἔλεγεν, “he said”). */
+  simpleImperfect?: { en: string; slots?: PersonSlot[] }
   /** English -ing form for the imperfect ("loosing"); empty for εἰμί ("I was"). */
   ing?: string
   /** Chapter 22: English simple past for the aorist ("took"). `stem` is then the augmented second aorist stem (ἐλαβ). */

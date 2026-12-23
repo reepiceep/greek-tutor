@@ -8,44 +8,58 @@ import type { Chapter, PresentVerb, PresentVerse } from './types'
  * endings; `imperfect` is the augmented present stem, for telling the two apart.
  */
 const VERBS: PresentVerb[] = [
-  { id: 'lambano', lemma: 'λαμβάνω', tense: 'aorist', stem: 'ἐλαβ', imperfect: { stem: 'ἐλαμβαν' }, en: 'take', en3: 'takes', past: 'took', ing: 'taking' },
-  { id: 'ballo', lemma: 'βάλλω', tense: 'aorist', stem: 'ἐβαλ', imperfect: { stem: 'ἐβαλλ' }, en: 'throw', en3: 'throws', past: 'threw', ing: 'throwing' },
+  { id: 'lambano', core: true, lemma: 'λαμβάνω', tense: 'aorist', stem: 'ἐλαβ', imperfect: { stem: 'ἐλαμβαν' }, en: 'take', en3: 'takes', past: 'took', ing: 'taking',
+    change: 'The root is *λαβ. The present adds to it (λαμβαν); the aorist uses the root itself.', alt1s: ['ἔλαμβον', 'ἔληβον'] },
+  { id: 'ballo', lemma: 'βάλλω', tense: 'aorist', stem: 'ἐβαλ', imperfect: { stem: 'ἐβαλλ' }, en: 'throw', en3: 'throws', past: 'threw', ing: 'throwing',
+    change: 'The root is *βαλ. The present doubles the λ; the aorist has just one.', alt1s: ['ἔβολον', 'ἔβελον'] },
   {
     id: 'apothnesko', lemma: 'ἀποθνῄσκω', tense: 'aorist', stem: 'ἀπεθαν', prefix: 'ἀπ', imperfect: { stem: 'ἀπεθνῃσκ', prefix: 'ἀπ' },
     en: 'die', en3: 'dies', past: 'died', ing: 'dying',
+    change: 'ἀπό + the root *θαν, which the present changes to θνῃσκ.', alt1s: ['ἀπέθνον', 'ἀπέθηνον'],
   },
-  { id: 'heurisko', lemma: 'εὑρίσκω', tense: 'aorist', stem: 'εὑρ', imperfect: { stem: 'εὑρισκ' }, en: 'find', en3: 'finds', past: 'found', ing: 'finding' },
+  { id: 'heurisko', lemma: 'εὑρίσκω', tense: 'aorist', stem: 'εὑρ', imperfect: { stem: 'εὑρισκ' }, en: 'find', en3: 'finds', past: 'found', ing: 'finding',
+    change: 'The root is *εὑρ. The present adds ισκ; the aorist uses the root itself.', alt1s: ['εὕρισον', 'εὗρκον'] },
   {
-    id: 'ginomai', lemma: 'γίνομαι', tense: 'aorist', voice: 'middle', stem: 'ἐγεν', imperfect: { stem: 'ἐγιν', voice: 'middle' },
+    id: 'ginomai', core: true, lemma: 'γίνομαι', tense: 'aorist', voice: 'middle', stem: 'ἐγεν', imperfect: { stem: 'ἐγιν', voice: 'middle' },
     en: 'become', en3: 'becomes', past: 'became', ing: 'becoming',
+    change: 'The root is *γεν, clear in the aorist but not in the present (γιν).', alt1s: ['ἐγονόμην', 'ἐγνόμην'],
   },
   {
     id: 'erchomai', lemma: 'ἔρχομαι', tense: 'aorist', stem: 'ἠλθ', imperfect: { stem: 'ἠρχ', voice: 'middle' },
     en: 'come', en3: 'comes', past: 'came', ing: 'coming',
+    change: 'The aorist is built on another root, *ἐλευθ, shortened to ἐλθ.', alt1s: ['ἤλευθον', 'ἔλθον'],
   },
   {
     id: 'eiserchomai', lemma: 'εἰσέρχομαι', tense: 'aorist', stem: 'εἰσηλθ', prefix: 'εἰσ', imperfect: { stem: 'εἰσηρχ', prefix: 'εἰσ', voice: 'middle' },
     en: 'enter', en3: 'enters', past: 'entered', ing: 'entering',
+    change: 'εἰς + ἦλθον, the aorist of ἔρχομαι (root *ἐλευθ).', alt1s: ['εἰσήλευθον', 'εἴσελθον'],
   },
   {
     id: 'exerchomai', lemma: 'ἐξέρχομαι', tense: 'aorist', stem: 'ἐξηλθ', prefix: 'ἐξ', imperfect: { stem: 'ἐξηρχ', prefix: 'ἐξ', voice: 'middle' },
     en: 'go out', en3: 'goes out', past: 'went out', ing: 'going out',
+    change: 'ἐκ (ἐξ before a vowel) + ἦλθον, the aorist of ἔρχομαι (root *ἐλευθ).', alt1s: ['ἐξήλευθον', 'ἔξελθον'],
   },
   {
     id: 'proserchomai', lemma: 'προσέρχομαι', tense: 'aorist', stem: 'προσηλθ', prefix: 'προσ', imperfect: { stem: 'προσηρχ', prefix: 'προσ', voice: 'middle' },
     en: 'come to', en3: 'comes to', past: 'came to', ing: 'coming to',
+    change: 'πρός + ἦλθον, the aorist of ἔρχομαι (root *ἐλευθ).', alt1s: ['προσήλευθον', 'πρόσελθον'],
   },
-  { id: 'lego', lemma: 'λέγω', tense: 'aorist', stem: 'εἰπ', imperfect: { stem: 'ἐλεγ' }, en: 'say', en3: 'says', past: 'said', ing: 'saying' },
-  { id: 'horao', lemma: 'ὁράω', tense: 'aorist', stem: 'εἰδ', imperfect: { stem: 'ἑωρ', contract: 'α' }, en: 'see', en3: 'sees', past: 'saw', ing: 'seeing' },
-  { id: 'echo', lemma: 'ἔχω', tense: 'aorist', stem: 'ἐσχ', imperfect: { stem: 'εἰχ' }, en: 'have', en3: 'has', past: 'had', ing: 'having' },
+  { id: 'lego', lemma: 'λέγω', tense: 'aorist', stem: 'εἰπ', imperfect: { stem: 'ἐλεγ' }, en: 'say', en3: 'says', past: 'said', ing: 'saying',
+    simpleImperfect: { en: 'said', slots: ['3s'] }, change: 'The aorist εἶπον is built on another root, not *λεγ.', alt1s: ['ἔλεξον', 'ἦπον'] },
+  { id: 'horao', lemma: 'ὁράω', tense: 'aorist', stem: 'εἰδ', imperfect: { stem: 'ἑωρ', contract: 'α' }, en: 'see', en3: 'sees', past: 'saw', ing: 'seeing',
+    change: 'The aorist is built on another root, *ἰδ, not *ὁρα.', alt1s: ['ἴδον', 'ὦπον'] },
+  { id: 'echo', lemma: 'ἔχω', tense: 'aorist', stem: 'ἐσχ', imperfect: { stem: 'εἰχ' }, en: 'have', en3: 'has', past: 'had', ing: 'having',
+    simpleImperfect: { en: 'had' }, change: 'The root is *σεχ; the aorist keeps the σ and drops the ε: σχ.', alt1s: ['ἦχον', 'ἔσεχον'] },
   {
     id: 'synago', lemma: 'συνάγω', tense: 'aorist', stem: 'συνηγαγ', prefix: 'συν', imperfect: { stem: 'συνηγ', prefix: 'συν' },
     en: 'gather together', en3: 'gathers together', past: 'gathered together', ing: 'gathering together',
+    change: 'συν + the root *ἀγ, which the aorist doubles: ἀγαγ, then ἠγαγ with the augment.', alt1s: ['συνάγαγον', 'ἐσυνάγαγον'],
   },
   {
-    id: 'ginosko', lemma: 'γινώσκω', tense: 'aorist', stem: 'ἐγνω', imperfect: { stem: 'ἐγινωσκ' },
+    id: 'ginosko', core: true, lemma: 'γινώσκω', tense: 'aorist', stem: 'ἐγνω', imperfect: { stem: 'ἐγινωσκ' },
     irregular: { '1s': 'ἔγνων', '2s': 'ἔγνως', '3s': 'ἔγνω', '1p': 'ἔγνωμεν', '2p': 'ἔγνωτε', '3p': 'ἔγνωσαν' },
     en: 'know', en3: 'knows', past: 'knew', ing: 'knowing',
+    change: 'The root is *γνω. The present adds γι and σκ; the aorist uses the root itself.', alt1s: ['ἔγνον', 'ἔγινον'],
   },
 ]
 

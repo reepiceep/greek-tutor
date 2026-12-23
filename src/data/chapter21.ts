@@ -8,9 +8,9 @@ import type { Chapter, PresentVerb, PresentVerse, RootItem } from './types'
  * (recessive, but never before a compound's augment). `change` says what the augment did.
  */
 const VERBS: PresentVerb[] = [
-  { id: 'lyo', lemma: 'λύω', tense: 'imperfect', stem: 'ἐλυ', present: { stem: 'λύ' }, en: 'loose', en3: 'looses', ing: 'loosing', change: 'The augment ἐ- goes before the consonant.' },
+  { id: 'lyo', core: true, lemma: 'λύω', tense: 'imperfect', stem: 'ἐλυ', present: { stem: 'λύ' }, en: 'loose', en3: 'looses', ing: 'loosing', change: 'The augment ἐ- goes before the consonant.' },
   {
-    id: 'lyo-mp', lemma: 'λύω', tense: 'imperfect', voice: 'passive', pp: 'loosed', stem: 'ἐλυ', present: { stem: 'λύ', voice: 'passive' },
+    id: 'lyo-mp', core: true, lemma: 'λύω', tense: 'imperfect', voice: 'passive', pp: 'loosed', stem: 'ἐλυ', present: { stem: 'λύ', voice: 'passive' },
     en: 'loose', en3: 'looses', change: 'The augment ἐ-, and the secondary middle/passive endings.',
   },
   { id: 'akouo', lemma: 'ἀκούω', tense: 'imperfect', stem: 'ἠκου', present: { stem: 'ἀκού' }, en: 'hear', en3: 'hears', ing: 'hearing', change: 'The augment lengthens α to η.' },
@@ -19,8 +19,8 @@ const VERBS: PresentVerb[] = [
     id: 'thelo', lemma: 'θέλω', tense: 'imperfect', stem: 'ἠθελ', present: { stem: 'θέλ' }, en: 'wish', en3: 'wishes', ing: 'wishing',
     change: 'The augment is η-, because the stem once began with ε (ἐθελ).',
   },
-  { id: 'echo', lemma: 'ἔχω', tense: 'imperfect', stem: 'εἰχ', present: { stem: 'ἔχ' }, en: 'have', en3: 'has', ing: 'having', change: 'An irregular augment: εἶχον.' },
-  { id: 'lego', lemma: 'λέγω', tense: 'imperfect', stem: 'ἐλεγ', present: { stem: 'λέγ' }, en: 'say', en3: 'says', ing: 'saying' },
+  { id: 'echo', lemma: 'ἔχω', tense: 'imperfect', stem: 'εἰχ', present: { stem: 'ἔχ' }, en: 'have', en3: 'has', ing: 'having', simpleImperfect: { en: 'had' }, change: 'An irregular augment: εἶχον. English says “had,” not “was having.”' },
+  { id: 'lego', lemma: 'λέγω', tense: 'imperfect', stem: 'ἐλεγ', present: { stem: 'λέγ' }, en: 'say', en3: 'says', ing: 'saying', simpleImperfect: { en: 'said', slots: ['3s'] }, change: 'ἔλεγε(ν) is usually just “he said,” with no sense of going on.' },
   {
     id: 'ekballo', lemma: 'ἐκβάλλω', tense: 'imperfect', stem: 'ἐξεβαλλ', prefix: 'ἐξ', present: { stem: 'ἐκβάλλ' }, en: 'cast out', en3: 'casts out', ing: 'casting out',
     change: 'The augment goes after the preposition, and ἐκ becomes ἐξ before it.',
@@ -45,7 +45,7 @@ const VERBS: PresentVerb[] = [
     id: 'eperotao', lemma: 'ἐπερωτάω', tense: 'imperfect', stem: 'ἐπηρωτ', prefix: 'ἐπ', contract: 'α', present: { stem: 'ἐπερωτ', contract: 'α' }, en: 'question', en3: 'questions', ing: 'questioning',
     change: 'ἐπί + ἐρωτάω: the augment goes after ἐπ and lengthens ε to η.',
   },
-  { id: 'poieo', lemma: 'ποιέω', tense: 'imperfect', stem: 'ἐποι', contract: 'ε', present: { stem: 'ποι', contract: 'ε' }, en: 'do', en3: 'does', ing: 'doing' },
+  { id: 'poieo', core: true, lemma: 'ποιέω', tense: 'imperfect', stem: 'ἐποι', contract: 'ε', present: { stem: 'ποι', contract: 'ε' }, en: 'do', en3: 'does', ing: 'doing' },
   {
     id: 'agapao', lemma: 'ἀγαπάω', tense: 'imperfect', stem: 'ἠγαπ', contract: 'α', present: { stem: 'ἀγαπ', contract: 'α' }, en: 'love', en3: 'loves', ing: 'loving',
     change: 'The augment lengthens α to η.',
@@ -57,7 +57,7 @@ const VERBS: PresentVerb[] = [
   },
   { id: 'poreuomai', lemma: 'πορεύομαι', tense: 'imperfect', voice: 'middle', stem: 'ἐπορευ', present: { stem: 'πορεύ', voice: 'middle' }, en: 'go', en3: 'goes', ing: 'going' },
   {
-    id: 'eimi', lemma: 'εἰμί', tense: 'imperfect', stem: 'ἠ',
+    id: 'eimi', core: true, lemma: 'εἰμί', tense: 'imperfect', stem: 'ἠ',
     irregular: { '1s': 'ἤμην', '2s': 'ἦς', '3s': 'ἦν', '1p': 'ἦμεν', '2p': 'ἦτε', '3p': 'ἦσαν' },
     en: 'be', en3: 'is', ing: '', lexicalGloss: 'I am',
   },

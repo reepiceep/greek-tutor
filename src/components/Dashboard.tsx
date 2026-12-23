@@ -3,9 +3,9 @@ import type { View } from '../App'
 import type { Chapter } from '../data/types'
 import { formatTime, hasTest } from '../lib/chapterTest'
 import {
-  type ItemStats, currentStreak, importProgress, learnedFraction, resetProgress, updateSettings, useProgress,
+  type ItemStats, currentStreak, importProgress, resetProgress, updateSettings, useProgress,
 } from '../lib/progress'
-import { type Skill, chapterSkills, weakestItems } from '../lib/skills'
+import { type Skill, chapterSkills, learnedFraction, skillProgress, weakestItems } from '../lib/skills'
 import { nextStep } from '../lib/nextStep'
 import { AreaBars } from './ChapterTest'
 import { BackupReminder } from './BackupReminder'
@@ -69,9 +69,8 @@ function Continue({ chapter, go }: { chapter: Chapter; go: (v: View) => void }) 
   const plan = reviewPlan(items, now, chapter)
   const streak = currentStreak(daily, now)
   const skills = chapterSkills(chapter)
-  const allIds = skills.flatMap((s) => s.items.map((i) => i.id))
-  const learnedPct = Math.round(learnedFraction(allIds, items) * 100)
-  const started = allIds.some((id) => items[id])
+  const learnedPct = Math.round(learnedFraction(skills, items) * 100)
+  const started = skills.some((s) => s.items.some((i) => items[i.id]))
   const chapterTests = tests.filter((t) => t.chapter === chapter.number)
   const latest = chapterTests.at(-1)
   const best = chapterTests.reduce((m, t) => Math.max(m, t.correct / t.total), 0)
@@ -152,13 +151,13 @@ function ProgressGroups({ skills, items, go }: { skills: Skill[]; items: Record<
         <div key={topic} className="progress-group">
           <h4>{topic}</h4>
           {list.map((s) => {
-            const ids = s.items.map((i) => i.id)
-            const tried = ids.filter((id) => items[id]).length
-            const pct = Math.round(learnedFraction(ids, items) * 100)
+            const tried = s.items.filter((i) => items[i.id]).length
+            const { learned, goal } = skillProgress(s, items)
+            const pct = Math.round((learned / goal) * 100)
             const name = s.label.split(':').slice(1).join(':').trim() || s.label
             return (
               <button key={s.label} className="progress-row" onClick={() => go(s.view)}
-                title={tried ? `${Math.round((pct / 100) * ids.length)} of ${ids.length} learned · ${tried} tried` : `${ids.length} items`}>
+                title={tried ? `${learned} of ${goal} learned · ${tried} tried` : `${goal} items`}>
                 <span className="progress-name">{name}</span>
                 {tried ? (
                   <>

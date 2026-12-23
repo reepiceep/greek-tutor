@@ -43,7 +43,7 @@ import {
   CONTRACTIONS, PRONOUN, SLOTS, SLOT_LABEL, contractTypeItemId, contractTypeQuestion, contractionItemId, contractionPairs,
   contractionQuestion, inVoice, tellsContractType, endingFormQuestion, endingItemId, endingPersonQuestion, presentDisplay, presentEnglish,
   FUTURE_RULES, futureFormItemId, futureFormQuestion, futureLexicalItemId, futureLexicalQuestion, futureRuleItemId, futureRuleQuestion,
-  redupItemId, redupQuestion, PASSIVE_RULES, passiveRuleItemId, passiveRuleQuestion, aoristFormItemId, aoristFormQuestion, augmentItemId, augmentQuestion, hasFutureForm, inTense, rootItemId, rootQuestion, tenseItemId, tensePairs, tenseQuestion, plainEndingsOf, presentIdentifyQuestion, presentItemId, presentProduceQuestion, presentTranslateQuestion, presentVerseId, verseLexicalQuestion,
+  redupItemId, redupQuestion, PASSIVE_RULES, passiveRuleItemId, passiveRuleQuestion, aoristFormItemId, aoristFormQuestion, augmentItemId, augmentQuestion, hasFutureForm, inTense, rootItemId, rootQuestion, tenseItemId, tensePairs, tenseQuestion, plainEndingsOf, presentIdentifyQuestion, coreItemIds, presentItemId, presentProduceQuestion, presentTranslateQuestion, presentVerseId, verseLexicalQuestion,
   verseParseQuestion, voiceItemId, voicePairs, voiceQuestion, inMood, moodItemId, moodPairs, moodQuestion, subjUseItemId, subjUseQuestion,
   tenseVoiceLabel, whichTenseItemId, whichTensePairs, whichTenseQuestion, whichVerbItemId, whichVerbPairs, whichVerbQuestion,
 } from './presentQuestions'
@@ -95,6 +95,21 @@ export interface Skill {
   view: View
   /** Every progress item in this skill. */
   items: SkillItem[]
+  /** How many items make the skill fully learned, when practising every one would be far more than needed. All of them if unset. */
+  goal?: number
+}
+
+/** How many of a skill's items are learned, out of how many it takes. Any learned item counts, up to the goal. */
+export function skillProgress(skill: Skill, items: Record<string, ItemStats>): { learned: number; goal: number } {
+  const goal = skill.goal ?? skill.items.length
+  return { learned: Math.min(goal, skill.items.filter((i) => (items[i.id]?.box ?? 1) >= LEARNED_BOX).length), goal }
+}
+
+/** Fraction (0–1) learned across these skills. */
+export function learnedFraction(skills: Skill[], items: Record<string, ItemStats>): number {
+  const all = skills.map((s) => skillProgress(s, items))
+  const goal = all.reduce((n, p) => n + p.goal, 0)
+  return goal ? all.reduce((n, p) => n + p.learned, 0) / goal : 0
 }
 
 // Building every chapter's items takes tens of milliseconds, and the daily review needs all of them on every render;
@@ -420,7 +435,12 @@ function buildSkills(ch: Chapter): Skill[] {
   // Only skills this chapter has content for, and a practice screen for (the preposition drills live under
   // "All prepositions" for chapters without their own Prepositions screen).
   const isTopic = (v: View) => v in TOPIC_META
-  return skills.filter((sk) => sk.items.length > 0 && (!isTopic(sk.view) || (ch.topics ?? []).includes(sk.view as TopicView)))
+  const core = coreItemIds(ch)
+  const withGoal = (sk: Skill): Skill => {
+    const goal = core ? sk.items.filter((i) => core.has(i.id)).length : 0
+    return goal ? { ...sk, goal } : sk
+  }
+  return skills.map(withGoal).filter((sk) => sk.items.length > 0 && (!isTopic(sk.view) || (ch.topics ?? []).includes(sk.view as TopicView)))
 }
 
 export interface WeakItem {

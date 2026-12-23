@@ -1,8 +1,8 @@
 import { useEffect, useId, useState } from 'react'
 import { CHAPTERS } from '../data/chapters'
 import type { Chapter } from '../data/types'
-import { type ItemStats, type TestResult, learnedFraction, updateSettings, useProgress } from '../lib/progress'
-import { chapterSkills } from '../lib/skills'
+import { type ItemStats, type TestResult, updateSettings, useProgress } from '../lib/progress'
+import { chapterSkills, learnedFraction } from '../lib/skills'
 
 /** The parts of Mounce's book, for grouping the chapters. */
 const PARTS = [
@@ -39,9 +39,9 @@ function saveOpen(open: Set<string>) {
 }
 
 function chapterStatus(ch: Chapter, current: Chapter, items: Record<string, ItemStats>, tests: TestResult[]) {
-  const ids = chapterSkills(ch).flatMap((s) => s.items.map((i) => i.id))
-  const started = ids.some((id) => items[id])
-  const pct = Math.round(learnedFraction(ids, items) * 100)
+  const skills = chapterSkills(ch)
+  const started = skills.some((s) => s.items.some((i) => items[i.id]))
+  const pct = Math.round(learnedFraction(skills, items) * 100)
   const ready = !!tests.filter((t) => t.chapter === ch.number).at(-1)?.ready
   const state: State = ch.number === current.number ? 'current' : ready ? 'ready' : started ? 'started' : 'new'
   return { ch, started, pct, ready, state, status: ready ? 'test passed' : started ? `${pct}% learned` : 'not started' }

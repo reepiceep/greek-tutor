@@ -5,7 +5,7 @@ import {
   ACTIVE_VOWELS, CONTRACTIONS, CONTRACT_VOWELS, ENDINGS, ENDING_VOWEL, MP_ENDINGS, MP_PRIMARY, PRONOUN, SLOTS, SLOT_LABEL, contractTypeItemId,
   contractTypeQuestion, contractionItemId, contractionPairs, contractionQuestion, endingFormQuestion, endingItemId, endingPersonQuestion,
   FUTURE_RULES, futureFormItemId, futureFormQuestion, futureLexicalItemId, futureLexicalQuestion, futureRuleItemId, futureRuleQuestion,
-  PERF_ENDINGS, PERF_MP_ENDINGS, redupItemId, redupQuestion, AORP_ENDINGS, PASSIVE_RULES, aoristFormItemId, aoristFormQuestion, passiveRuleFor, passiveRuleItemId, passiveRuleQuestion, CONTRACT_IMPF, IMPF_ENDINGS, IMPF_MP_ENDINGS, SECONDARY, SECONDARY_MP, augmentItemId, augmentQuestion, hasFutureForm, inTense, inVoice, presentDisplay, rootItemId, rootQuestion, ruleFor, tenseItemId, tensePairs, tenseQuestion, presentEnglish, presentIdentifyQuestion, presentItemId, presentParadigm, presentProduceQuestion,
+  PERF_ENDINGS, PERF_MP_ENDINGS, redupItemId, redupQuestion, AORP_ENDINGS, PASSIVE_RULES, aoristFormItemId, aoristFormQuestion, passiveRuleFor, passiveRuleItemId, passiveRuleQuestion, CONTRACT_IMPF, IMPF_ENDINGS, IMPF_MP_ENDINGS, SECONDARY, SECONDARY_MP, augmentItemId, augmentQuestion, hasFutureForm, inTense, inVoice, presentDisplay, rootItemId, rootQuestion, ruleFor, tenseItemId, tensePairs, tenseQuestion, presentEnglish, presentIdentifyQuestion, coreItemIds, presentItemId, presentParadigm, presentProduceQuestion,
   presentTranslateQuestion, presentVerseId, tellsContractType, verseLexicalQuestion, verseParseQuestion, voiceItemId, voicePairs, voiceQuestion,
   tenseName, voiceName, SUBJUNCTIVE_USES, tenseVoiceLabel, whichTenseItemId, whichTensePairs, whichTenseQuestion, whichVerbItemId, whichVerbPairs, whichVerbQuestion, moodItemId, moodPairs, moodQuestion, subjUseItemId, subjUseQuestion,
 } from '../lib/presentQuestions'
@@ -835,7 +835,7 @@ function Forms({ chapter, onRestart }: QuizProps) {
       { id: presentItemId(chapter.number, v, s, 'translate'), make: () => presentTranslateQuestion(chapter, v, s) },
       { id: presentItemId(chapter.number, v, s, 'produce'), make: () => presentProduceQuestion(chapter, v, s) },
     ]))
-    return shuffle(pickWeakest(pool, (x) => x.id, 15)).map((x) => x.make())
+    return shuffle(pickWeakest(pool, (x) => x.id, 15, coreItemIds(chapter))).map((x) => x.make())
   })
   return (
     <>
@@ -894,7 +894,7 @@ function AoristStems({ chapter, onRestart }: QuizProps) {
       ...verbs.map((v) => ({ id: aoristFormItemId(chapter.number, v), make: () => aoristFormQuestion(chapter, v) })),
       ...verbs.flatMap((v) => SLOTS.map((s) => ({ id: futureLexicalItemId(chapter.number, v, s), make: () => futureLexicalQuestion(chapter, v, s) }))),
     ]
-    return shuffle(pickWeakest(pool, (x) => x.id, 12)).map((x) => x.make())
+    return shuffle(pickWeakest(pool, (x) => x.id, 12, coreItemIds(chapter))).map((x) => x.make())
   })
   return (
     <>
@@ -956,7 +956,7 @@ function Tense({ chapter, onRestart }: QuizProps) {
     const pool = tensePairs(chapter).map(({ v, slot, tense }) => ({
       id: tenseItemId(chapter.number, v, slot, tense), make: () => tenseQuestion(chapter, v, slot, tense),
     }))
-    return shuffle(pickWeakest(pool, (x) => x.id, 12)).map((x) => x.make())
+    return shuffle(pickWeakest(pool, (x) => x.id, 12, coreItemIds(chapter))).map((x) => x.make())
   })
   return (
     <>

@@ -41,6 +41,12 @@ describe('chapter 21 data', () => {
     expect(presentEnglish(presentVerb(ch, 'eimi'), '1s')).toBe('I was')
   })
 
+  it('puts ἔλεγεν and εἶχον in the simple past, as English does', () => {
+    expect(presentEnglish(presentVerb(ch, 'lego'), '3s')).toBe('he/she/it said')
+    expect(presentEnglish(presentVerb(ch, 'lego'), '3p')).toBe('they were saying')
+    expect(presentEnglish(presentVerb(ch, 'echo'), '1p')).toBe('we had')
+  })
+
   it('every augment question that names a chapter verb has that verb’s 1st singular as its answer', () => {
     for (const r of pr.augments!) {
       expect(new Set(r.options).size, r.lemma).toBe(r.options.length)

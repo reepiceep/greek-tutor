@@ -241,6 +241,8 @@ const WAS: Record<PersonSlot, string> = { '1s': 'was', '2s': 'were', '3s': 'was'
 
 function imperfectEnglish(v: PresentVerb, slot: PersonSlot) {
   if (v.voice === 'passive') return `${PRONOUN[slot]} ${WAS[slot]} being ${v.pp}`
+  const simple = v.simpleImperfect
+  if (simple && (!simple.slots || simple.slots.includes(slot))) return `${PRONOUN[slot]} ${simple.en}`
   return `${PRONOUN[slot]} ${WAS[slot]}${v.ing ? ` ${v.ing}` : ''}`
 }
 
@@ -435,10 +437,12 @@ function explainVerse(ch: Chapter, v: PresentVerse) {
   return (
     <>
       <p>
-        <span className="greek">{v.word}</span> = {breakdown(verb, v.slot)}: {SLOT_NAME[v.slot]}, {tenseName(verb)} {voiceName(verb)} {moodName(verb)}
+        <span className="greek">{v.word}</span> = {breakdown(verb, v.slot)}: {SLOT_NAME[v.slot]}, {tenseName(verb)} {voiceName(verb)} {moodName(verb)}{' '}
         of <span className="greek">{verb.lemma}</span>.
         {verb.voice === 'middle' && (verb.tense === 'future'
           ? <> Its future is middle in form but active in meaning.</>
+          : verb.tense === 'aorist' && !verb.passiveForm
+          ? <> It is middle in form but active in meaning; the aorist passive is a separate form.</>
           : <> <span className="greek">{verb.lemma}</span> is middle-only: middle/passive endings, active meaning.</>)}
       </p>
       <p className="english">“{v.translation}”</p>
@@ -773,6 +777,21 @@ export function tenseQuestion(ch: Chapter, v: PresentVerb, slot: PersonSlot, ten
     { key: other, label: other, v: inTense(v, other) },
     slot, `${first[0].toUpperCase()}${first.slice(1)} or ${second}, and which person?`,
   )
+}
+
+/**
+ * What to learn first where a chapter has far more forms than anyone needs to drill: every form of its model verbs
+ * (`core`), and for each other verb the 3rd singular and the 1st singular of its aorist. Undefined in chapters without model verbs.
+ */
+export function coreItemIds(ch: Chapter): Set<string> | undefined {
+  const verbs = verbsOf(ch)
+  if (!verbs.some((v) => v.core)) return undefined
+  const n = ch.number
+  return new Set([
+    ...verbs.flatMap((v) => (v.core ? SLOTS.flatMap((s) => FORM_SKILLS.map((k) => presentItemId(n, v, s, k))) : [presentItemId(n, v, '3s', 'translate')])),
+    ...verbs.flatMap((v) => [aoristFormItemId(n, v), futureLexicalItemId(n, v, '3s')]),
+    ...tensePairs(ch).filter(({ v, slot }) => v.core || slot === '3s').map(({ v, slot, tense }) => tenseItemId(n, v, slot, tense)),
+  ])
 }
 
 // --- Subjunctive (chapter 31) ---

@@ -1,8 +1,10 @@
+import { createElement } from 'react'
+import { renderToStaticMarkup } from 'react-dom/server'
 import { describe, expect, it } from 'vitest'
 import { recordingFor } from '../lib/audio'
 import { buildChapterTest } from '../lib/chapterTest'
 import {
-  SLOTS, aoristFormQuestion, inTense, presentDisplay, presentEnglish, presentForms, presentVerb, tensePairs, voiceName,
+  SLOTS, aoristFormQuestion, inTense, presentDisplay, presentEnglish, presentForms, presentVerb, tensePairs, verseParseQuestion, voiceName,
 } from '../lib/presentQuestions'
 import { chapterSkills } from '../lib/skills'
 import { chapter22 as ch } from './chapter22'
@@ -49,6 +51,22 @@ describe('chapter 22 data', () => {
     expect(keys).toContain('ἔλαβον')
     expect(keys).toContain('ἐλάμβανον')
     expect(new Set(keys).size).toBe(keys.length)
+  })
+
+  it('every aorist-stem question offers only forms of its own verb: the aorist, the imperfect and two made-up stems', () => {
+    const real = new Set(pr.verbs.flatMap((v) => [v, inTense(v, 'imperfect')].flatMap((x) => SLOTS.map((s) => presentDisplay(x, s)))))
+    for (const v of pr.verbs) {
+      const imperfect = presentDisplay(inTense(v, 'imperfect'), '1s')
+      expect(aoristFormQuestion(ch, v).options.map((o) => o.key).sort(), v.id).toEqual([presentDisplay(v, '1s'), imperfect, ...v.alt1s!].sort())
+      for (const a of v.alt1s!) expect(real.has(a), a).toBe(false)
+      expect(v.change, v.id).toBeTruthy()
+    }
+  })
+
+  it('verse feedback reads properly and doesn’t call an aorist middle “middle/passive”', () => {
+    const text = renderToStaticMarkup(createElement('div', null, verseParseQuestion(ch, pr.verses.find((v) => v.id === 'john-1-14')!).explain)).replace(/<[^>]+>/g, '')
+    expect(text).toContain('aorist middle indicative of γίνομαι')
+    expect(text).not.toContain('middle/passive')
   })
 
   it('each verse’s word is exactly the form its slot and verb generate', () => {

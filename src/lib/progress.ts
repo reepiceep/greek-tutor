@@ -247,9 +247,11 @@ export function shuffle<T>(xs: T[]): T[] {
   return a
 }
 
-/** Choose `n` items, favouring low boxes and items not seen recently, then shuffle. */
-export function pickWeakest<T>(items: T[], idOf: (t: T) => string, n: number): T[] {
-  return shuffle(rankWeakest(items, idOf).slice(0, n))
+/** Choose `n` items, favouring low boxes and items not seen recently, then shuffle. Items in `core` come first until learned. */
+export function pickWeakest<T>(items: T[], idOf: (t: T) => string, n: number, core?: Set<string>): T[] {
+  const ranked = rankWeakest(items, idOf)
+  const first = (t: T) => !!core?.has(idOf(t)) && stats(idOf(t)).box < LEARNED_BOX
+  return shuffle([...ranked.filter(first), ...ranked.filter((t) => !first(t))].slice(0, n))
 }
 
 /** Every item, least known first (lowest box, then longest unseen); items that tie come in random order. */
@@ -259,10 +261,4 @@ export function rankWeakest<T>(items: T[], idOf: (t: T) => string): T[] {
     const sb = stats(idOf(b))
     return sa.box - sb.box || sa.lastSeen - sb.lastSeen
   })
-}
-
-/** Fraction (0–1) of the given ids that are learned. */
-export function learnedFraction(ids: string[], items: Record<string, ItemStats>): number {
-  if (ids.length === 0) return 0
-  return ids.filter((id) => (items[id]?.box ?? 1) >= LEARNED_BOX).length / ids.length
 }
