@@ -49,6 +49,10 @@ export interface Settings {
   lastBackup?: number
   /** The backup reminder stays hidden until this time ("Not now"). */
   backupSnoozedUntil?: number
+  /** The part of the site last used: Mounce's course (the default) or 1 John. */
+  section?: 'mounce' | 'john'
+  /** The chapter of 1 John being studied (1 when unset). */
+  johnChapter?: number
   /** Reader passages marked as read. */
   readPassages?: string[]
 }

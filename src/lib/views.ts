@@ -1,6 +1,9 @@
 import type { View } from '../App'
 import type { Chapter, TopicView } from '../data/types'
 
+/** The screens of the 1 John section. */
+export type JohnView = 'home' | 'read' | 'cards'
+
 /** Labels for the chapter-specific practice screens, used by the nav bar and the dashboard. */
 export const TOPIC_META: Record<TopicView, { nav: string; title: string; description: string; glyph: string }> = {
   paradigm: { nav: 'εἰμί', title: 'εἰμί drill', description: 'Paradigm, subject & predicate, enclitics', glyph: 'ε' },

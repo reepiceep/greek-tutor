@@ -2,7 +2,7 @@ import { FIRST_JOHN_WORDS } from '../data/firstJohn'
 import { FIRST_JOHN } from '../data/firstJohnText'
 import type { ReadingWord, VocabWord } from '../data/types'
 import { type Direction, vocabItemId } from './items'
-import { rankWeakest, stats } from './progress'
+import { type ItemStats, LEARNED_BOX, rankWeakest, stats } from './progress'
 import { courseWord } from './reader'
 
 // 1 John's flashcards: every word in the letter once, with where it occurs.
@@ -68,4 +68,10 @@ export function johnDeck(range: JohnRange, dir: Direction | 'mixed', after?: num
   const id = (c: JohnCard) => johnItemId(c.entry, c.dir)
   const count = (c: JohnCard) => occurrencesIn(c.entry, range).length
   return rankWeakest(cards, id).sort((a, b) => stats(id(a)).box - stats(id(b)).box || count(b) - count(a))
+}
+
+/** A chapter's words that Mounce hasn't taught by `after`, and how many of them you've learned (Greek to English). */
+export function johnProgress(chapter: number, after: number, items: Record<string, ItemStats>) {
+  const fresh = johnDeck([chapter, chapter], 'g2e', after)
+  return { total: fresh.length, learned: fresh.filter((c) => (items[johnItemId(c.entry, 'g2e')]?.box ?? 0) >= LEARNED_BOX).length }
 }

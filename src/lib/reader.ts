@@ -1,4 +1,5 @@
 import { CHAPTERS } from '../data/chapters'
+import { FIRST_JOHN_WORDS } from '../data/firstJohn'
 import { GLOSSES, THIRD_DECLENSION } from '../data/readings'
 import type { Reading, ReadingWord, VocabWord } from '../data/types'
 
@@ -6,7 +7,9 @@ import type { Reading, ReadingWord, VocabWord } from '../data/types'
 // code (person, tense, voice, mood, case, number, gender, degree); this turns those into plain English, finds the
 // chapter of Mounce where each form is taught, and checks words against the course vocabulary.
 
-const key = (lemma: string) => lemma.normalize('NFC')
+// MorphGNT writes optional letters in brackets: οὕτω(ς) is the course's οὕτως.
+const key = (lemma: string) => lemma.replace(/[()]/g, '').normalize('NFC')
+const JOHN = new Map(FIRST_JOHN_WORDS.map((w) => [key(w.lemma), w]))
 const THIRD = new Set(THIRD_DECLENSION.map(key))
 
 /** Every course word by lemma, with the chapter it is taught in (the first, if it comes up twice). */
@@ -19,9 +22,9 @@ export function courseWord(lemma: string) {
   return VOCAB.get(key(lemma))
 }
 
-/** Mounce's gloss for course words, otherwise the lexicon's. */
+/** Mounce's gloss for course words, then the one written for 1 John's cards, otherwise the lexicon's. */
 export function gloss(lemma: string): string {
-  return courseWord(lemma)?.word.gloss ?? GLOSSES[key(lemma)] ?? ''
+  return courseWord(lemma)?.word.gloss ?? JOHN.get(key(lemma))?.gloss ?? GLOSSES[lemma.normalize('NFC')] ?? ''
 }
 
 /** A proper name (capitalized lemma): not counted when judging how much of a passage you know. */

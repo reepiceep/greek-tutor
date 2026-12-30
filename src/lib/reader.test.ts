@@ -11,7 +11,7 @@ const word = (id: string, verse: number, text: string): ReadingWord => {
 
 describe('reader', () => {
   it('has the passages, each verse in order and every word with a lemma and parse code', () => {
-    expect(READINGS.length).toBeGreaterThanOrEqual(10)
+    expect(READINGS.length).toBeGreaterThanOrEqual(9)
     for (const r of READINGS) {
       r.verses.forEach((v, i) => i > 0 && expect(v.n).toBe(r.verses[i - 1].n + 1))
       for (const w of r.verses.flatMap((v) => v.words)) {

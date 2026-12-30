@@ -27,11 +27,10 @@ BOOKS = {
     'Php': ('71-Php', 'Philippians'), '1Jn': ('83-1Jn', '1 John'),
 }
 
+# 1 John has its own section of the app, with the whole letter (see first_john).
 # (id, book, chapter, first verse, last verse, title)
 PASSAGES = [
     ('jn1', 'Jn', 1, 1, 18, 'In the beginning was the Word'),
-    ('1jn1', '1Jn', 1, 1, 10, 'What was from the beginning'),
-    ('1jn4', '1Jn', 4, 1, 6, 'Test the spirits'),
     ('mk1', 'Mk', 1, 1, 15, 'The beginning of the gospel'),
     ('mt5', 'Mt', 5, 3, 12, 'The Beatitudes'),
     ('mt6', 'Mt', 6, 9, 13, 'The Lord’s Prayer'),
@@ -89,8 +88,10 @@ def lexicon() -> tuple[dict[str, tuple[str, bool]], dict[str, tuple[str, bool]]]
     return exact, loose
 
 
-def first_john():
-    """src/data/firstJohnText.ts: every chapter of 1 John. Its glosses are in src/data/firstJohn.ts, written by hand."""
+def first_john(exact, loose) -> set[str]:
+    """src/data/firstJohnText.ts: every chapter of 1 John. Its glosses are in src/data/firstJohn.ts, written by hand.
+    Returns its third-declension nouns."""
+    third = {'χρῖσμα'}  # Not in the lexicon.
     file, name = BOOKS['1Jn']
     chapters: dict[int, dict[int, list]] = {}
     for line in fetch(MORPHGNT.format(file), f'{file}.txt').splitlines():
@@ -98,6 +99,9 @@ def first_john():
         text = re.sub('[\u2e00-\u2e05]', '', norm(text))
         verses = chapters.setdefault(int(bcv[2:4]), {})
         verses.setdefault(int(bcv[4:6]), []).append([text, norm(lemma), pos.rstrip('-'), parse])
+        entry = exact.get(norm(lemma)) or loose.get(bare(norm(lemma)))
+        if pos.startswith('N') and entry and entry[1]:
+            third.add(norm(lemma))
     book = [{
         'id': f'1john-{ch}', 'ref': f'{name} {ch}', 'title': f'{name} {ch}',
         'verses': [{'n': v, 'words': words} for v, words in sorted(verses.items())],
@@ -113,12 +117,12 @@ def first_john():
         f.write(json.dumps(book, ensure_ascii=False, separators=(',', ':')))
         f.write('\n')
     print(f"{name}: {sum(len(v['words']) for c in book for v in c['verses'])} words -> {out.relative_to(ROOT)}")
+    return third
 
 
 def main():
-    first_john()
     exact, loose = lexicon()
-    readings, glosses, missing, third = [], {}, set(), set()
+    readings, glosses, missing, third = [], {}, set(), first_john(exact, loose)
     for pid, book, ch, first, last, title in PASSAGES:
         file, name = BOOKS[book]
         verses: dict[int, list] = {}
@@ -158,7 +162,7 @@ def main():
         f.write('\n\n/** Short English glosses by lemma (Mounce’s own glosses are used instead for course vocabulary). */\n')
         f.write('export const GLOSSES: Record<string, string> = ')
         f.write(json.dumps(dict(sorted(glosses.items())), ensure_ascii=False, indent=0).replace('\n', ' '))
-        f.write('\n\n/** Third-declension nouns in the passages (their genitive, in the lexicon, shows it). */\n')
+        f.write('\n\n/** Third-declension nouns in the passages and 1 John (their genitive, in the lexicon, shows it). */\n')
         f.write('export const THIRD_DECLENSION: string[] = ')
         f.write(json.dumps(sorted(third), ensure_ascii=False))
         f.write('\n')

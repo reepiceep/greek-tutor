@@ -7,20 +7,17 @@ import {
   GRAMMAR_TOPIC, courseWord, describeParse, gloss, grammarChapter, isName, partOfSpeech, passageStats,
 } from '../lib/reader'
 import { AudioButton } from './AudioButton'
-import { FirstJohnCards } from './FirstJohnCards'
 
 /** Read New Testament passages; tap a word for its meaning and parsing. */
 export function Reader({ chapter }: { chapter: Chapter }) {
   const [openId, setOpenId] = useState<string | null>(null)
-  const [cards, setCards] = useState(false)
-  if (cards) return <FirstJohnCards chapter={chapter} onBack={() => setCards(false)} />
   const reading = READINGS.find((r) => r.id === openId)
   return reading
     ? <Passage key={reading.id} reading={reading} chapter={chapter} onBack={() => setOpenId(null)} />
-    : <PassageList chapter={chapter} onOpen={setOpenId} onCards={() => setCards(true)} />
+    : <PassageList chapter={chapter} onOpen={setOpenId} />
 }
 
-function PassageList({ chapter, onOpen, onCards }: { chapter: Chapter; onOpen: (id: string) => void; onCards: () => void }) {
+function PassageList({ chapter, onOpen }: { chapter: Chapter; onOpen: (id: string) => void }) {
   const { settings } = useProgress()
   const read = new Set(settings.readPassages ?? [])
   // Most readable now first: the most words learned and forms covered.
@@ -30,10 +27,6 @@ function PassageList({ chapter, onOpen, onCards }: { chapter: Chapter; onOpen: (
   return (
     <section className="reader">
       <div className="toolbar"><h2>Read the New Testament</h2></div>
-      <button className="book-deck" onClick={onCards}>
-        <strong>1 John flashcards</strong>
-        <span className="muted">The words of the letter, chapter by chapter, each with a verse it comes from</span>
-      </button>
       <p className="muted reader-intro">
         Passages from the Greek New Testament, the most readable at chapter {chapter.number} first. Tap any word for its
         meaning and parsing; words you haven’t learned yet are underlined.
@@ -71,7 +64,8 @@ function PassageList({ chapter, onOpen, onCards }: { chapter: Chapter; onOpen: (
 // Punctuation before and after a word; the elision mark ’ is part of the word (δι’).
 const SPLIT = /^([(—]*)(.*?)([,.·;:)—]*)$/u
 
-function Passage({ reading, chapter, onBack }: { reading: Reading; chapter: Chapter; onBack: () => void }) {
+/** One passage to read. Without `onBack` it stands alone, with no list to go back to (1 John). */
+export function Passage({ reading, chapter, onBack }: { reading: Reading; chapter: Chapter; onBack?: () => void }) {
   const { settings } = useProgress()
   const [markNew, setMarkNew] = useState(true)
   const words = reading.verses.flatMap((v) => v.words)
@@ -113,12 +107,12 @@ function Passage({ reading, chapter, onBack }: { reading: Reading; chapter: Chap
   const starts = reading.verses.map((_, n) => reading.verses.slice(0, n).reduce((sum, v) => sum + v.words.length, 0))
   return (
     <section className={`reader passage${selected !== null ? ' has-card' : ''}`}>
-      <button className="link reader-back" onClick={onBack}>← All passages</button>
+      {onBack && <button className="link reader-back" onClick={onBack}>← All passages</button>}
       <div className="toolbar">
         <div>
           <h2>{reading.title}</h2>
           <p className="muted reader-ref">
-            {reading.ref} · {stats.forms === stats.total ? 'every form covered by now' : `every form covered by chapter ${stats.grammar}`}
+            {reading.ref === reading.title ? `${reading.verses.length} verses` : reading.ref} · {stats.forms === stats.total ? 'every form covered by now' : `every form covered by chapter ${stats.grammar} of Mounce`}
           </p>
         </div>
         <label className="check">
@@ -166,7 +160,7 @@ function Passage({ reading, chapter, onBack }: { reading: Reading; chapter: Chap
         }}>
           {read ? 'Read ✓ (undo)' : 'Mark as read'}
         </button>
-        <button onClick={onBack}>All passages</button>
+        {onBack && <button onClick={onBack}>All passages</button>}
       </div>
       <Credits />
     </section>

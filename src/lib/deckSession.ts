@@ -14,8 +14,8 @@ export interface DeckSession {
   missed: MissedCard[]
 }
 
-/** A chapter of the course, or 1 John's own deck. */
-export type DeckKey = number | '1john'
+/** A chapter of the course, or one of 1 John's decks: a chapter of the letter, or all of it. */
+export type DeckKey = number | `1john-${number | 'all'}`
 
 const KEY = 'greek-tutor:flashcard-decks'
 

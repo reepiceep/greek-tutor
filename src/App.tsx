@@ -3,8 +3,8 @@ import { getChapter } from './data/chapters'
 import type { TopicView } from './data/types'
 import { hasTest } from './lib/chapterTest'
 import { Dashboard } from './components/Dashboard'
-import { useProgress } from './lib/progress'
-import { TOPIC_META } from './lib/views'
+import { updateSettings, useProgress } from './lib/progress'
+import { type JohnView, TOPIC_META } from './lib/views'
 import { applyTheme } from './lib/theme'
 import { ThemeToggle } from './components/ThemeToggle'
 import { Today } from './components/Today'
@@ -39,6 +39,7 @@ const ParadigmDrill = lazyScreen(() => import('./components/ParadigmDrill').then
 const PrepositionDrills = lazyScreen(() => import('./components/PrepositionDrills').then((m) => m.PrepositionDrills))
 const PrepositionReview = lazyScreen(() => import('./components/PrepositionReview').then((m) => m.PrepositionReview))
 const VocabQuiz = lazyScreen(() => import('./components/VocabQuiz').then((m) => m.VocabQuiz))
+const FirstJohn = lazyScreen(() => import('./components/FirstJohn').then((m) => m.FirstJohn))
 const Reader = lazyScreen(() => import('./components/Reader').then((m) => m.Reader))
 
 export type View = 'home' | 'today' | 'practice' | 'reader' | 'flashcards' | 'quiz' | 'review' | 'test' | TopicView
@@ -48,6 +49,9 @@ export default function App() {
   const chapter = getChapter(settings.chapter)
   const topics = chapter.topics ?? []
   const [chosen, setView] = useState<View>('home')
+  // Mounce's course and 1 John are separate parts of the site, each with its own menu and its own place kept.
+  const john = settings.section === 'john'
+  const [johnView, setJohnView] = useState<JohnView>('home')
   // Before paint, so a saved theme doesn't flash the system one first.
   useLayoutEffect(() => applyTheme(settings.theme), [settings.theme])
   // A topic view from another chapter isn't available here; fall back to home.
@@ -64,7 +68,7 @@ export default function App() {
   // On a phone the nav scrolls sideways: keep the current screen's tab in view, however it was reached.
   useEffect(() => {
     navRef.current?.querySelector('.on')?.scrollIntoView?.({ block: 'nearest', inline: 'nearest' })
-  }, [view])
+  }, [view, john, johnView])
 
   // Once the first screen is up, fetch the rest while the reader is looking at it.
   useEffect(() => {
@@ -79,6 +83,11 @@ export default function App() {
   const dueNow = reviewPlan(items, now, chapter).totalDue
   const test = hasTest(chapter.number)
   type NavItem = { view: View; label: string; badge?: number }
+  const johnTabs: { view: JohnView; label: string; glyph: string }[] = [
+    { view: 'home', label: 'Home', glyph: 'Θ' },
+    { view: 'read', label: 'Read', glyph: '¶' },
+    { view: 'cards', label: 'Flashcards', glyph: 'α' },
+  ]
   // Global screens, then this chapter's own: the nav shows them as two groups, split by a divider.
   const global: NavItem[] = [
     { view: 'home', label: 'Home' },
@@ -113,7 +122,7 @@ export default function App() {
       <header ref={headerRef} style={{ top: headerTop }}>
         <div className="header-top">
           <h1 className="brand-heading">
-            <button type="button" className="brand" onClick={() => setView('home')} title="Home">
+            <button type="button" className="brand" onClick={() => (john ? setJohnView('home') : setView('home'))} title="Home">
               <span className="brand-mark" aria-hidden="true">Θ</span>
               <span className="brand-text">
                 <span className="brand-name">
@@ -123,24 +132,35 @@ export default function App() {
               </span>
             </button>
           </h1>
+          <div className="sections" role="group" aria-label="Part of the site">
+            <button type="button" aria-pressed={!john} onClick={() => updateSettings({ section: 'mounce' })}>Mounce</button>
+            <button type="button" aria-pressed={john} onClick={() => updateSettings({ section: 'john' })}>1 John</button>
+          </div>
           <div className="header-tools">
-            <button type="button" className="chapter-pick" onClick={() => setPicking(true)} aria-haspopup="dialog" aria-expanded={picking}>
+            {!john && <button type="button" className="chapter-pick" onClick={() => setPicking(true)} aria-haspopup="dialog" aria-expanded={picking}>
               <span className="chapter-pick-num">Ch {chapter.number}</span>
               <span className="chapter-pick-title">{chapter.short}</span>
               <svg className="chapter-pick-chevron" viewBox="0 0 16 16" aria-hidden="true"><path d="M4 6l4 4 4-4" /></svg>
-            </button>
+            </button>}
             <ThemeToggle />
           </div>
         </div>
         <nav ref={navRef} aria-label="Sections">
-          {global.map(navButton)}
-          <span className="nav-group" aria-hidden="true" />
-          {local.map(navButton)}
+          {john ? johnTabs.map((t) => (
+            <button key={t.view} className={johnView === t.view ? 'on' : ''} onClick={() => setJohnView(t.view)}>{t.label}</button>
+          )) : (
+            <>
+              {global.map(navButton)}
+              <span className="nav-group" aria-hidden="true" />
+              {local.map(navButton)}
+            </>
+          )}
         </nav>
       </header>
-      <main key={chapter.number} className={view === 'home' ? 'wide' : ''}>
-        <ScreenBoundary key={view}>
+      <main key={john ? 'john' : chapter.number} className={(john ? johnView : view) === 'home' ? 'wide' : ''}>
+        <ScreenBoundary key={john ? johnView : view}>
           <Suspense fallback={<p className="muted loading">Loading…</p>}>
+            {john ? <FirstJohn chapter={chapter} view={johnView} go={setJohnView} /> : <>
             {view === 'home' && <Dashboard chapter={chapter} go={setView} />}
             {view === 'today' && <Today chapter={chapter} />}
             {view === 'practice' && <Practice chapter={chapter} go={setView} />}
@@ -166,11 +186,17 @@ export default function App() {
             {(view === 'present' || view === 'contract' || view === 'middle' || view === 'future' || view === 'roots' || view === 'imperfect' || view === 'aorist' || view === 'aorist1' || view === 'passive' || view === 'perfect' || view === 'subjunctive' || view === 'mi' || view === 'mi2') && <PresentTense key={view} chapter={chapter} />}
             {view === 'review' && <PrepositionReview />}
             {view === 'test' && <ChapterTest chapter={chapter} />}
+            </>}
           </Suspense>
         </ScreenBoundary>
       </main>
       <nav className="tabbar" aria-label="Main">
-        {tabs.map((t) => (
+        {john ? johnTabs.map((t) => (
+          <button key={t.view} className={johnView === t.view ? 'on' : ''} aria-current={johnView === t.view ? 'page' : undefined} onClick={() => setJohnView(t.view)}>
+            <span className="tab-glyph greek" aria-hidden="true">{t.glyph}</span>
+            <span className="tab-label">{t.label}</span>
+          </button>
+        )) : tabs.map((t) => (
           <button key={t.view} className={tab === t.view ? 'on' : ''} aria-current={tab === t.view ? 'page' : undefined} onClick={() => setView(t.view)}>
             <span className="tab-glyph greek" aria-hidden="true">{t.glyph}</span>
             <span className="tab-label">{t.label}</span>

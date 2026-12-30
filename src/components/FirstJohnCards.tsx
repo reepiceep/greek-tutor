@@ -6,10 +6,11 @@ import {
   JOHN_CHAPTERS, type JohnCard, type JohnRange, type JohnWord, johnDeck, johnItemId, occurrencesIn,
 } from '../lib/firstJohn'
 import { type Direction, displayForm } from '../lib/items'
-import { record, useProgress } from '../lib/progress'
+import { record, updateSettings, useProgress } from '../lib/progress'
 import { describeParse, partOfSpeech } from '../lib/reader'
 import { AudioButton } from './AudioButton'
 import { Celebration } from './Celebration'
+import { JohnChapters } from './JohnChapters'
 import { DrillLayout, KeyHelp, MissedList, RoundProgress } from './SidePanel'
 import { WordDetails } from './WordDetails'
 
@@ -17,7 +18,6 @@ type DirChoice = Direction | 'mixed'
 
 interface Round {
   dir: DirChoice
-  range: JohnRange
   /** Leave out words already taught in the course. */
   onlyNew: boolean
   deck: JohnCard[]
@@ -25,48 +25,63 @@ interface Round {
   missed: MissedCard[]
 }
 
-const ALL: JohnRange = [1, JOHN_CHAPTERS]
+/** One chapter of the letter, or all of it; each has its own deck. */
+type Scope = number | 'all'
+const rangeOf = (scope: Scope): JohnRange => (scope === 'all' ? [1, JOHN_CHAPTERS] : [scope, scope])
 const cardKey = (c: JohnCard) => `${c.entry.word.lemma}:${c.dir}`
 
-function deal(dir: DirChoice, range: JohnRange, onlyNew: boolean, chapter: number): Round {
-  return { dir, range, onlyNew, deck: johnDeck(range, dir, onlyNew ? chapter : undefined), known: 0, missed: [] }
+function deal(scope: Scope, dir: DirChoice, onlyNew: boolean, chapter: number): Round {
+  return { dir, onlyNew, deck: johnDeck(rangeOf(scope), dir, onlyNew ? chapter : undefined), known: 0, missed: [] }
 }
 
 /** The deck left unfinished, or a new one if there is none or its words have changed since. */
-function openRound(chapter: number): Round {
-  const saved = loadDeck('1john')
+function openRound(scope: Scope, chapter: number): Round {
+  const saved = loadDeck(`1john-${scope}`)
   if (saved) {
-    const fresh = deal(saved.dir, saved.range, saved.options === 'new', chapter)
+    const fresh = deal(scope, saved.dir, saved.options === 'new', chapter)
     const byKey = new Map(fresh.deck.map((c) => [cardKey(c), c]))
     const deck = saved.cards.flatMap((k) => byKey.get(k) ?? [])
     if (deck.length && deck.length === saved.cards.length && deck.length + saved.known === fresh.deck.length) {
       return { ...fresh, deck, known: saved.known, missed: saved.missed }
     }
   }
-  // Start with chapter 1's words that the course hasn't taught yet.
-  return deal('g2e', [1, 1], true, chapter)
+  // Start with the words that the course hasn't taught yet.
+  return deal(scope, 'g2e', true, chapter)
 }
 
-/** Flashcards for every word in 1 John. */
-export function FirstJohnCards({ chapter, onBack }: { chapter: Chapter; onBack: () => void }) {
+/** Flashcards for every word in 1 John: a deck for the chapter being studied, or for the whole letter. */
+export function FirstJohnCards({ chapter }: { chapter: Chapter }) {
   const { settings } = useProgress()
-  const [round, setRound] = useState(() => openRound(chapter.number))
+  const [whole, setWhole] = useState(false)
+  const scope: Scope = whole ? 'all' : settings.johnChapter ?? 1
+  return (
+    <section>
+      <JohnChapters current={scope} onPick={(n) => { setWhole(false); updateSettings({ johnChapter: n }) }} onAll={() => setWhole(true)} />
+      <Deck key={scope} scope={scope} chapter={chapter} />
+    </section>
+  )
+}
+
+function Deck({ scope, chapter }: { scope: Scope; chapter: Chapter }) {
+  const { settings } = useProgress()
+  const range = rangeOf(scope)
+  const [round, setRound] = useState(() => openRound(scope, chapter.number))
   const [flipped, setFlipped] = useState(false)
   // Counts grades, so each new card (even the same word coming round again) slides in.
   const [turn, setTurn] = useState(0)
-  const { dir, range, onlyNew, deck, known, missed } = round
+  const { dir, onlyNew, deck, known, missed } = round
   const started = known > 0 || missed.length > 0
   const card = deck[0]
 
   useEffect(() => {
-    saveDeck('1john', started && deck.length
-      ? { dir, range, options: onlyNew ? 'new' : 'all', cards: deck.map(cardKey), known, missed }
+    saveDeck(`1john-${scope}`, started && deck.length
+      ? { dir, range: rangeOf(scope), options: onlyNew ? 'new' : 'all', cards: deck.map(cardKey), known, missed }
       : undefined)
-  }, [started, dir, range, onlyNew, deck, known, missed])
+  }, [scope, started, dir, onlyNew, deck, known, missed])
 
-  const restart = (change: Partial<Pick<Round, 'dir' | 'range' | 'onlyNew'>> = {}) => {
-    const next = { dir, range, onlyNew, ...change }
-    setRound(deal(next.dir, next.range, next.onlyNew, chapter.number))
+  const restart = (change: Partial<Pick<Round, 'dir' | 'onlyNew'>> = {}) => {
+    const next = { dir, onlyNew, ...change }
+    setRound(deal(scope, next.dir, next.onlyNew, chapter.number))
     setFlipped(false)
   }
 
@@ -102,29 +117,17 @@ export function FirstJohnCards({ chapter, onBack }: { chapter: Chapter; onBack: 
     return () => window.removeEventListener('keydown', onKey)
   })
 
-  const whole = range[0] !== range[1]
   const missedKeys = new Set(missed.map((m) => m.key))
   return (
-    <section>
-      <button className="link reader-back" onClick={onBack}>← All passages</button>
+    <>
       <div className="toolbar">
-        <h2>1 John flashcards</h2>
+        <h2>{scope === 'all' ? '1 John' : `1 John ${scope}`} flashcards</h2>
         <div className="seg">
           {(['g2e', 'e2g', 'mixed'] as const).map((d) => (
             <button key={d} className={dir === d ? 'on' : ''} onClick={() => restart({ dir: d })}>
               {d === 'g2e' ? 'Greek → English' : d === 'e2g' ? 'English → Greek' : 'Mixed'}
             </button>
           ))}
-        </div>
-      </div>
-      <div className="deck-types" role="group" aria-label="Chapters of 1 John">
-        <span className="muted small">1 John</span>
-        <div className="chips">
-          <button type="button" className={`chip ${whole ? 'on' : ''}`} aria-pressed={whole} onClick={() => restart({ range: ALL })}>Whole letter</button>
-          {Array.from({ length: JOHN_CHAPTERS }, (_, i) => i + 1).map((n) => {
-            const on = !whole && range[0] === n
-            return <button key={n} type="button" className={`chip ${on ? 'on' : ''}`} aria-pressed={on} onClick={() => restart({ range: [n, n] })}>Chapter {n}</button>
-          })}
         </div>
       </div>
       <label className="check split-toggle">
@@ -198,7 +201,7 @@ export function FirstJohnCards({ chapter, onBack }: { chapter: Chapter; onBack: 
         <a href="https://biblicalelearning.org/New_Testament_Greek/00-Greek-1JohnAudio.htm" target="_blank" rel="noreferrer">Ted Hildebrandt’s 1 John readings</a>{' '}
         (© 2005, free for non-commercial use).
       </p>
-    </section>
+    </>
   )
 }
 
