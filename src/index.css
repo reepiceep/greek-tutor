@@ -1,4 +1,4 @@
-/* Two themes: Manuscript (light: parchment, ink, terracotta) and Aegean (dark: blue-slate, gold, teal).
+/* Two themes: Manuscript (light: parchment, ink, golden brown) and Aegean (dark: blue-slate, gold, teal).
    The page follows the system setting until the header toggle sets data-theme on <html>. */
 :root,
 :root[data-theme="light"] {
@@ -8,8 +8,8 @@
   --text: #2b2118;
   --muted: #62574b;
   --border: #dccfb9;
-  --accent: #a24628;
-  --accent-soft: #f5e1d5;
+  --accent: #7d5411;
+  --accent-soft: #f4e5bf;
   --on-accent: #fffaf2;
   --good: #2a7152;
   --good-soft: #e0f0e6;
