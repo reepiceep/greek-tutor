@@ -1192,9 +1192,9 @@ it('Mounce and 1 John are separate sections, each with its own menu and place', 
   expect(document.querySelector('main')!.textContent).not.toContain('1 John')
   nav('Flashcards')
   section('1 John')
-  expect(navLabels()).toEqual(['Home', 'Read', 'Flashcards'])
+  expect(navLabels()).toEqual(['Home', 'Today', 'Read', 'Flashcards'])
   expect(document.querySelector('.chapter-pick')).toBeNull()
-  expect(document.querySelectorAll('.tabbar button')).toHaveLength(3)
+  expect(document.querySelectorAll('.tabbar button')).toHaveLength(4)
   expect(document.querySelectorAll('.john-chapter')).toHaveLength(5)
   // Mounce is still where it was left.
   section('Mounce')
@@ -1203,7 +1203,7 @@ it('Mounce and 1 John are separate sections, each with its own menu and place', 
   section('1 John')
   view.unmount()
   render(<App />)
-  expect(navLabels()).toEqual(['Home', 'Read', 'Flashcards'])
+  expect(navLabels()).toEqual(['Home', 'Today', 'Read', 'Flashcards'])
   section('Mounce')
 })
 
@@ -1242,5 +1242,23 @@ it('1 John flashcards: new words first, a verse on the back, and each chapter ke
   render(<App />)
   nav('Flashcards')
   expect(screen.getByText(/^1 known/)).toBeTruthy()
+  section('Mounce')
+})
+
+it('1 John: a missed flashcard comes back in its daily review', () => {
+  render(<App />)
+  section('Mounce')
+  pickChapter(25)
+  section('1 John')
+  nav('Flashcards')
+  fireEvent.click(screen.getByText('Chapter 5', { selector: '.chip' }))
+  // Miss every card once, so at least one from outside Mounce's lists is due at once.
+  for (let i = 0; i < 19; i++) {
+    fireEvent.click(document.querySelector('.flashcard')!)
+    fireEvent.click(screen.getByText(/^Missed it/))
+  }
+  nav('Today')
+  fireEvent.click(screen.getByText(/^Start \(/))
+  expect(document.querySelectorAll('.option').length).toBe(4)
   section('Mounce')
 })

@@ -4,7 +4,7 @@ import type { PartOfSpeech, VocabWord } from './types'
 // Course words keep their own entries (and progress); src/lib/firstJohn.ts puts the two together.
 
 const w = (lemma: string, pos: PartOfSpeech, gloss: string, lexical?: string): VocabWord =>
-  ({ id: lemma, lemma, pos, gloss, accept: [gloss], ...(lexical ? { lexical } : {}) })
+  ({ id: lemma, lemma, pos, gloss, accept: gloss.split(/[,;] /).map((g) => g.replace(/^I /, '')), ...(lexical ? { lexical } : {}) })
 
 export const FIRST_JOHN_WORDS: VocabWord[] = [
   w('τεκνίον', 'noun', 'little child', 'τεκνίον, -ου, τό'),

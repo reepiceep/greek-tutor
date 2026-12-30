@@ -1,15 +1,22 @@
+import { useEffect } from 'react'
 import { FIRST_JOHN } from '../data/firstJohnText'
 import type { Chapter } from '../data/types'
 import { johnProgress } from '../lib/firstJohn'
+import { johnReview } from '../lib/firstJohnReview'
+import { refreshNow, useNow } from '../lib/useNow'
 import { updateSettings, useProgress } from '../lib/progress'
 import type { JohnView } from '../lib/views'
 import { FirstJohnCards } from './FirstJohnCards'
+import { FirstJohnToday } from './FirstJohnToday'
 import { JohnChapters } from './JohnChapters'
 import { Passage } from './Reader'
 
 /** The 1 John section: its own home, the whole letter to read, and its flashcards. `chapter` is where you are in Mounce. */
 export function FirstJohn({ chapter, view, go }: { chapter: Chapter; view: JohnView; go: (v: JohnView) => void }) {
+  // The shared clock ticks once a minute; bring it up to date so a word just missed counts as due straight away.
+  useEffect(refreshNow, [view])
   if (view === 'cards') return <FirstJohnCards chapter={chapter} />
+  if (view === 'today') return <FirstJohnToday go={go} />
   if (view === 'read') return <JohnReader chapter={chapter} />
   return <JohnHome chapter={chapter} go={go} />
 }
@@ -28,6 +35,7 @@ function JohnReader({ chapter }: { chapter: Chapter }) {
 
 function JohnHome({ chapter, go }: { chapter: Chapter; go: (v: JohnView) => void }) {
   const { settings, items } = useProgress()
+  const due = johnReview(items, useNow()).due.length
   const read = new Set(settings.readPassages ?? [])
   const current = settings.johnChapter ?? 1
   const chapters = FIRST_JOHN.map((r, i) => ({ n: i + 1, r, ...johnProgress(i + 1, chapter.number, items) }))
@@ -36,9 +44,11 @@ function JohnHome({ chapter, go }: { chapter: Chapter; go: (v: JohnView) => void
     updateSettings({ johnChapter: n })
     go(view)
   }
-  // Words first, then the text; after both, the next chapter.
-  const step = now.learned < now.total
-    ? { label: `Learn the words of chapter ${current}`, detail: `${now.learned} of ${now.total} new words learned`, act: () => open(current, 'cards') }
+  // What's due first; then the chapter's words, then its text; after both, the next chapter.
+  const step = due > 0
+    ? { label: 'Review what’s due', detail: `${due} ${due === 1 ? 'word is' : 'words are'} due today`, act: () => go('today') }
+    : now.learned < now.total
+      ? { label: `Learn the words of chapter ${current}`, detail: `${now.learned} of ${now.total} new words learned`, act: () => open(current, 'cards') }
     : !read.has(now.r.id)
       ? { label: `Read chapter ${current}`, detail: 'You know its words; tap any you need help with', act: () => open(current, 'read') }
       : current < chapters.length

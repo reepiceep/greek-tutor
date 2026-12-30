@@ -54,6 +54,8 @@ export default function App() {
   const [johnView, setJohnView] = useState<JohnView>('home')
   // Before paint, so a saved theme doesn't flash the system one first.
   useLayoutEffect(() => applyTheme(settings.theme), [settings.theme])
+  // 1 John has its own accent color (index.css), so you can tell at a glance which part you're in.
+  useLayoutEffect(() => { document.documentElement.dataset.section = settings.section ?? 'mounce' }, [settings.section])
   // A topic view from another chapter isn't available here; fall back to home.
   const unavailable = ((Object.keys(TOPIC_META) as View[]).includes(chosen) && !topics.includes(chosen as TopicView))
     || (!chapter.vocab.length && (chosen === 'flashcards' || chosen === 'quiz'))
@@ -85,6 +87,7 @@ export default function App() {
   type NavItem = { view: View; label: string; badge?: number }
   const johnTabs: { view: JohnView; label: string; glyph: string }[] = [
     { view: 'home', label: 'Home', glyph: 'Θ' },
+    { view: 'today', label: 'Today', glyph: '★' },
     { view: 'read', label: 'Read', glyph: '¶' },
     { view: 'cards', label: 'Flashcards', glyph: 'α' },
   ]

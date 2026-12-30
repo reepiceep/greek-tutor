@@ -2,12 +2,12 @@
    The page follows the system setting until the header toggle sets data-theme on <html>. */
 :root,
 :root[data-theme="light"] {
-  --bg: #ebe3d5;
+  --bg: #f3ecdf;
   --surface: #fffdf9;
-  --surface-2: #f6f0e6;
+  --surface-2: #f8f2e8;
   --text: #2b2118;
   --muted: #62574b;
-  --border: #d3c4ab;
+  --border: #dccfb9;
   --accent: #a24628;
   --accent-soft: #f5e1d5;
   --on-accent: #fffaf2;
@@ -21,20 +21,21 @@
   --dat: #6b3fa0;
   --acc: #1f6f78;
   --shadow: 0 1px 2px rgb(60 40 20 / 0.08), 0 4px 14px rgb(60 40 20 / 0.07);
+  --next: var(--accent-soft);
   color-scheme: light;
 }
 
 @media (prefers-color-scheme: dark) {
   :root:not([data-theme="light"]) {
-    --bg: #0c151e;
-    --surface: #172532;
-    --surface-2: #203244;
-    --text: #e6ecf2;
-    --muted: #9fb1c3;
-    --border: #34495d;
-    --accent: #e3b350;
-    --accent-soft: #3a3220;
-    --on-accent: #1a1406;
+    --bg: #111b26;
+    --surface: #1b2937;
+    --surface-2: #243648;
+    --text: #e4eaf0;
+    --muted: #a6b5c4;
+    --border: #33475a;
+    --accent: #e8bc62;
+    --accent-soft: #3b3529;
+    --on-accent: #1d1607;
     --good: #4fc3a1;
     --good-soft: #15332d;
     --warn: #e7ad4d;
@@ -44,21 +45,22 @@
     --gen: #e0b050;
     --dat: #b996e6;
     --acc: #6cc6cf;
-    --shadow: 0 1px 2px rgb(0 0 0 / 0.35), 0 6px 18px rgb(0 0 0 / 0.3);
-    color-scheme: dark;
+    --shadow: inset 0 1px 0 rgb(255 255 255 / 0.045), 0 1px 2px rgb(0 0 0 / 0.3), 0 8px 20px rgb(0 0 0 / 0.22);
+    --next: var(--surface-2);
+  color-scheme: dark;
   }
 }
 
 :root[data-theme="dark"] {
-  --bg: #0c151e;
-  --surface: #172532;
-  --surface-2: #203244;
-  --text: #e6ecf2;
-  --muted: #9fb1c3;
-  --border: #34495d;
-  --accent: #e3b350;
-  --accent-soft: #3a3220;
-  --on-accent: #1a1406;
+  --bg: #111b26;
+  --surface: #1b2937;
+  --surface-2: #243648;
+  --text: #e4eaf0;
+  --muted: #a6b5c4;
+  --border: #33475a;
+  --accent: #e8bc62;
+  --accent-soft: #3b3529;
+  --on-accent: #1d1607;
   --good: #4fc3a1;
   --good-soft: #15332d;
   --warn: #e7ad4d;
@@ -68,9 +70,17 @@
   --gen: #e0b050;
   --dat: #b996e6;
   --acc: #6cc6cf;
-  --shadow: 0 1px 2px rgb(0 0 0 / 0.35), 0 6px 18px rgb(0 0 0 / 0.3);
+  --shadow: inset 0 1px 0 rgb(255 255 255 / 0.045), 0 1px 2px rgb(0 0 0 / 0.3), 0 8px 20px rgb(0 0 0 / 0.22);
+  --next: var(--surface-2);
   color-scheme: dark;
 }
+
+/* 1 John's own accent: lapis on parchment, sky blue on slate. Everything else stays the same. */
+:root[data-section="john"] { --accent: #2b5080; --accent-soft: #dfe8f2; --on-accent: #f7fafd; }
+@media (prefers-color-scheme: dark) {
+  :root[data-section="john"]:not([data-theme="light"]) { --accent: #93c0f2; --accent-soft: #263f5b; --on-accent: #0b1a2a; }
+}
+:root[data-section="john"][data-theme="dark"] { --accent: #93c0f2; --accent-soft: #263f5b; --on-accent: #0b1a2a; }
 
 :root {
   --tabbar-h: 58px;
@@ -92,6 +102,12 @@
 body { margin: 0; background: var(--bg); color: var(--text); transition: background 0.2s, color 0.2s; }
 h1, h2, h3 { line-height: 1.2; }
 h2 { margin: 0 0 12px; font-size: var(--fs-title); }
+/* Headings share the Greek text's typeface (a little larger, since it runs small). */
+h2, .mode-text strong, .reading-head strong, .next-step strong { font-family: var(--greek-font); }
+h2, .next-step strong { text-wrap: balance; }
+h2:not(.greek) { font-size: calc(var(--fs-title) * 1.15); }
+a { color: var(--accent); text-underline-offset: 2px; }
+:is(button, a, summary, input, select):focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
 h3 { margin: 28px 0 8px; font-size: var(--fs-section); }
 code, kbd { font-family: ui-monospace, monospace; font-size: 0.85em; }
 kbd { border: 1px solid var(--border); border-radius: 4px; padding: 0 4px; color: var(--muted); }
@@ -216,6 +232,8 @@ button.link.danger { color: var(--bad); }
 
 nav, .seg { display: flex; flex-wrap: wrap; gap: 4px; }
 nav button, .seg button { padding: 6px 12px; }
+.seg button:not(.on) { background: transparent; color: var(--muted); }
+.seg button:not(.on):hover:not(:disabled) { color: var(--text); }
 .seg button.on { background: var(--accent-soft); border-color: var(--accent); font-weight: 600; }
 
 .toolbar { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 12px; margin-bottom: 16px; }
@@ -243,14 +261,17 @@ nav button, .seg button { padding: 6px 12px; }
 
 /* Cards and questions */
 .flashcard {
-  display: grid; place-items: center; width: 100%; min-height: 240px; padding: 24px;
+  display: grid; place-items: center; width: 100%; min-height: 280px; padding: 28px; border-radius: 18px;
   box-shadow: var(--shadow);
 }
+.flashcard .greek.big { font-size: clamp(2.3rem, 1.6rem + 3vw, 3.3rem); line-height: 1.2; }
 .flashcard.flipped { background: var(--surface-2); border-color: var(--accent); animation: flip 0.22s ease-out; }
 /* Each new card slides in; flipping turns the card over (both switched off with reduced motion). */
 .flashcard { animation: card-in 0.2s ease-out; }
 @keyframes card-in { from { opacity: 0; transform: translateX(14px); } }
 @keyframes flip { from { transform: perspective(900px) rotateX(-70deg); opacity: 0.4; } }
+
+.grade-bar button { min-width: 150px; padding: 11px 18px; font-weight: 600; }
 
 /* Drills: a side panel beside the question on wide screens. */
 .drill-side { display: none; }
@@ -454,6 +475,7 @@ header nav .badge {
   background: var(--accent-soft); color: var(--accent); font-size: 1.25rem; font-weight: 700;
 }
 .mode-text { display: grid; gap: 2px; }
+.mode-text strong, .reading-head strong { font-size: 1.15rem; line-height: 1.25; }
 .mode-text span { color: var(--muted); font-size: 0.88rem; }
 .readiness { box-shadow: var(--shadow); }
 
@@ -466,7 +488,7 @@ header nav .badge {
 .john-chapter .actions { margin-top: 10px; }
 .card-verse { max-width: 56ch; margin: 14px auto 0; padding-top: 12px; border-top: 1px solid var(--border); font-weight: 400; }
 .card-verse p { margin: 0 0 4px; }
-.card-verse mark { background: var(--accent-soft); color: inherit; font-weight: 700; border-radius: 4px; padding: 0 2px; }
+.card-verse mark { background: color-mix(in srgb, var(--accent) 26%, transparent); color: inherit; font-weight: 700; border-radius: 4px; padding: 0 2px; }
 .reading-list { display: grid; grid-template-columns: repeat(auto-fill, minmax(280px, 1fr)); gap: 12px; }
 .reading-card { display: grid; gap: 4px; text-align: left; padding: 14px 16px; box-shadow: var(--shadow); }
 .reading-head { display: flex; justify-content: space-between; gap: 8px; align-items: baseline; }
@@ -478,7 +500,7 @@ header nav .badge {
 button.reader-back { padding: 0; margin-bottom: 8px; text-decoration: none; font-weight: 600; }
 .reader-ref { margin: 2px 0 0; }
 .reader-layout { display: grid; gap: 24px; }
-.reading-text { font-size: 1.3rem; line-height: 2; }
+.reading-text { font-size: 1.4rem; line-height: 2; }
 .verse-num { font-family: system-ui, sans-serif; font-size: 0.6em; font-weight: 700; color: var(--accent); margin-right: 3px; }
 .reading-text .rw {
   display: inline; padding: 0 1px; margin: 0; border: none; border-radius: 4px; background: none;
@@ -528,13 +550,20 @@ button.reader-back { padding: 0; margin-bottom: 8px; text-decoration: none; font
   display: flex; align-items: center; justify-content: space-between; gap: 16px; padding: 16px 18px;
   text-align: left; font-weight: 400; border-radius: 14px; box-shadow: var(--shadow);
 }
+/* The one thing to do next: tinted rather than a solid block, with the arrow carrying the full accent. */
+button.primary.next-step { background: var(--next); border-color: color-mix(in srgb, var(--accent) 60%, var(--surface)); color: var(--text); }
+button.primary.next-step:hover:not(:disabled) { border-color: var(--accent); }
+.next-step .next-kicker { color: var(--accent); opacity: 1; }
 .next-text { display: grid; gap: 2px; min-width: 0; }
 .next-kicker { font-size: 0.72rem; font-weight: 700; letter-spacing: 0.1em; text-transform: uppercase; opacity: 0.8; }
-.next-step strong { font-size: 1.15rem; }
+.next-step strong { font-size: 1.35rem; line-height: 1.25; }
 .next-detail { opacity: 0.85; font-size: 0.9rem; }
-.next-arrow { flex: none; font-size: 1.5rem; line-height: 1; transition: transform 0.12s; }
+.next-arrow {
+  display: grid; place-items: center; flex: none; width: 44px; height: 44px; border-radius: 50%;
+  background: var(--accent); color: var(--on-accent); font-size: 1.4rem; line-height: 1; transition: transform 0.12s;
+}
 .next-step:hover:not(:disabled) .next-arrow { transform: translateX(3px); }
-.continue-tiles { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 12px; align-items: start; }
+.continue-tiles { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 12px; }
 .tile {
   display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; align-content: start; gap: 12px; padding: 16px;
   background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius); box-shadow: var(--shadow);
@@ -821,7 +850,7 @@ button.all-practice:hover { text-decoration: underline; }
     position: sticky; bottom: var(--tabbar-h); z-index: 2; margin: 0 -16px; padding: 10px 16px calc(10px + env(safe-area-inset-bottom));
     background: var(--bg); border-top: 1px solid var(--border);
   }
-  .grade-bar button { flex: 1; }
+  .grade-bar button { flex: 1; min-width: 0; }
 
   .course-map ol { grid-template-columns: repeat(auto-fill, minmax(44px, 1fr)); gap: 6px; }
   .part-head { grid-template-columns: auto 1fr auto; grid-template-areas: 'chev title summary' 'chev range range' 'chev pips pips' 'chev meter meter'; padding: 10px 12px; }
