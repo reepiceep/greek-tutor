@@ -46,12 +46,12 @@ export default defineConfig({
       output: {
         // Home needs every chapter's data and question builders (for the review and the chapter map), so those load
         // up front, in a few long-lived files; each screen is its own small file, fetched when first opened. The
-        // reader's passages and code are left out of the groups so they load only with the Read screen.
+        // reader's passages and code (and 1 John's) are left out of the groups so they load only with the Read screen.
         codeSplitting: {
           groups: [
             { name: 'react', test: /node_modules[\\/](react|react-dom|scheduler)[\\/]/ },
-            { name: 'data', test: /src[\\/]data[\\/](?!readings)/ },
-            { name: 'drills', test: /src[\\/]lib[\\/](?!reader)/ },
+            { name: 'data', test: /src[\\/]data[\\/](?!readings|firstJohn)/ },
+            { name: 'drills', test: /src[\\/]lib[\\/](?!reader|firstJohn)/ },
           ],
         },
       },

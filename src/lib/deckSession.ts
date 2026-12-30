@@ -14,6 +14,9 @@ export interface DeckSession {
   missed: MissedCard[]
 }
 
+/** A chapter of the course, or 1 John's own deck. */
+export type DeckKey = number | '1john'
+
 const KEY = 'greek-tutor:flashcard-decks'
 
 function readAll(): Record<string, DeckSession> {
@@ -25,7 +28,7 @@ function readAll(): Record<string, DeckSession> {
   }
 }
 
-export function loadDeck(chapter: number): DeckSession | undefined {
+export function loadDeck(chapter: DeckKey): DeckSession | undefined {
   const s = readAll()[chapter]
   const ok = s && ['g2e', 'e2g', 'mixed'].includes(s.dir) && Array.isArray(s.range) && Array.isArray(s.cards) && Array.isArray(s.missed)
     && typeof s.known === 'number'
@@ -33,7 +36,7 @@ export function loadDeck(chapter: number): DeckSession | undefined {
 }
 
 /** Save the chapter's deck, or forget it when there is nothing to come back to. */
-export function saveDeck(chapter: number, session: DeckSession | undefined) {
+export function saveDeck(chapter: DeckKey, session: DeckSession | undefined) {
   const all = readAll()
   if (!session && !all[chapter]) return
   if (session) all[chapter] = session

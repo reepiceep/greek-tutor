@@ -1,7 +1,8 @@
 import { describe, expect, it } from 'vitest'
 import { recordingFor } from '../lib/audio'
-import { RECORDINGS } from './audio'
+import { FIRST_JOHN_RECORDINGS, RECORDINGS } from './audio'
 import { CHAPTERS } from './chapters'
+import { FIRST_JOHN_WORDS } from './firstJohn'
 
 // Chapter 35's vocabulary pages have no players, and the server has only two of its files (checked 2026-09-27).
 const NO_RECORDING = new Set([
@@ -28,6 +29,18 @@ describe('pronunciation recordings', () => {
   it('has no recordings for words that are not in the vocabulary', () => {
     const lemmas = new Set(CHAPTERS.flatMap((c) => c.vocab.map((w) => w.lemma.normalize('NFC'))))
     for (const k of Object.keys(RECORDINGS)) expect(lemmas.has(k), k).toBe(true)
+  })
+
+  it('of 1 John’s own words are in the app, and only for words Mounce hasn’t recorded', () => {
+    const files = Object.keys(import.meta.glob('/public/audio/1john/*.mp3'))
+    expect(files).toHaveLength(Object.keys(FIRST_JOHN_RECORDINGS).length)
+    const lemmas = new Set(FIRST_JOHN_WORDS.map((w) => w.lemma))
+    for (const [k, rec] of Object.entries(FIRST_JOHN_RECORDINGS)) {
+      expect(lemmas.has(k), k).toBe(true)
+      expect(RECORDINGS[k], k).toBeUndefined()
+      expect(files).toContain(`/public${rec.mounce}`)
+      expect(recordingFor(k)).toBe(rec)
+    }
   })
 
   it('tells τίς and τις apart', () => {

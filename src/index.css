@@ -449,6 +449,10 @@ header nav .badge {
 
 /* Reader */
 .reader-intro { max-width: 72ch; margin-top: 0; }
+.book-deck { display: grid; gap: 4px; width: 100%; padding: 14px 16px; text-align: left; box-shadow: var(--shadow); margin-bottom: 16px; border-color: var(--accent); }
+.card-verse { max-width: 56ch; margin: 14px auto 0; padding-top: 12px; border-top: 1px solid var(--border); font-weight: 400; }
+.card-verse p { margin: 0 0 4px; }
+.card-verse mark { background: var(--accent-soft); color: inherit; font-weight: 700; border-radius: 4px; padding: 0 2px; }
 .reading-list { display: grid; grid-template-columns: repeat(auto-fill, minmax(280px, 1fr)); gap: 12px; }
 .reading-card { display: grid; gap: 4px; text-align: left; padding: 14px 16px; box-shadow: var(--shadow); }
 .reading-head { display: flex; justify-content: space-between; gap: 8px; align-items: baseline; }

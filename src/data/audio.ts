@@ -4,6 +4,7 @@
 // broken syn.mp3; sun.mp3 exists), εἷς and ἅγιος (their pages have no player; ἅγιος's file sits in the chapter 10 folder).
 
 export interface Recording {
+  /** The Erasmian recording: Mounce's, or for some words of 1 John, Ted Hildebrandt's. */
   mounce: string
   /** Missing for a few words; the Erasmian recording plays instead. */
   modern?: string
@@ -370,4 +371,24 @@ export const RECORDINGS: Record<string, Recording> = {
   'μέσος': { mounce: B + 'chpt36/words/mesos.mp3', modern: B + 'chpt36/modern/mesos.mp3' },
   'τίθημι': { mounce: B + 'chpt36/words/tiqhmi.mp3', modern: B + 'chpt36/modern/tiqhmi.mp3' },
   'φημί': { mounce: B + 'chpt36/words/fhmi.mp3', modern: B + 'chpt36/modern/fhmi.mp3' },
+}
+
+// Words of 1 John outside Mounce's lists, in the seminary (Erasmian) pronunciation. Cut from Ted Hildebrandt's 1 John readings
+// (biblicalelearning.org/New_Testament_Greek/00-Greek-1JohnAudio.htm), copyright 2005, free for non-commercial use.
+// Chapter 1's "hard words" only; the files are in public/audio/1john.
+const J = '/audio/1john/'
+
+export const FIRST_JOHN_RECORDINGS: Record<string, Recording> = {
+  'θεάομαι': { mounce: J + 'theaomai.mp3' },
+  'ψηλαφάω': { mounce: J + 'pselaphao.mp3' },
+  'κοινωνία': { mounce: J + 'koinonia.mp3' },
+  'ἡμέτερος': { mounce: J + 'hemeteros.mp3' },
+  'ἀγγελία': { mounce: J + 'angelia.mp3' },
+  'σκότος': { mounce: J + 'skotos.mp3' },
+  'ψεύδομαι': { mounce: J + 'pseudomai.mp3' },
+  'καθαρίζω': { mounce: J + 'katharizo.mp3' },
+  'πλανάω': { mounce: J + 'planao.mp3' },
+  'ὁμολογέω': { mounce: J + 'homologeo.mp3' },
+  'ἀδικία': { mounce: J + 'adikia.mp3' },
+  'ψεύστης': { mounce: J + 'pseustes.mp3' },
 }

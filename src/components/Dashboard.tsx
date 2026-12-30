@@ -198,7 +198,7 @@ function Settings() {
           onChange={(e) => updateSettings({ autoplay: e.target.checked, autoplayChosen: true })} />
         Play the pronunciation automatically when a Greek word appears
       </label>
-      <p className="muted small">Recordings are Bill Mounce’s, played from billmounce.com, so they need an internet connection.</p>
+      <p className="muted small">Recordings are Bill Mounce’s, played from billmounce.com, so they need an internet connection. A few words of 1 John are read by Ted Hildebrandt (© 2005).</p>
     </>
   )
 }

@@ -7,17 +7,20 @@ import {
   GRAMMAR_TOPIC, courseWord, describeParse, gloss, grammarChapter, isName, partOfSpeech, passageStats,
 } from '../lib/reader'
 import { AudioButton } from './AudioButton'
+import { FirstJohnCards } from './FirstJohnCards'
 
 /** Read New Testament passages; tap a word for its meaning and parsing. */
 export function Reader({ chapter }: { chapter: Chapter }) {
   const [openId, setOpenId] = useState<string | null>(null)
+  const [cards, setCards] = useState(false)
+  if (cards) return <FirstJohnCards chapter={chapter} onBack={() => setCards(false)} />
   const reading = READINGS.find((r) => r.id === openId)
   return reading
     ? <Passage key={reading.id} reading={reading} chapter={chapter} onBack={() => setOpenId(null)} />
-    : <PassageList chapter={chapter} onOpen={setOpenId} />
+    : <PassageList chapter={chapter} onOpen={setOpenId} onCards={() => setCards(true)} />
 }
 
-function PassageList({ chapter, onOpen }: { chapter: Chapter; onOpen: (id: string) => void }) {
+function PassageList({ chapter, onOpen, onCards }: { chapter: Chapter; onOpen: (id: string) => void; onCards: () => void }) {
   const { settings } = useProgress()
   const read = new Set(settings.readPassages ?? [])
   // Most readable now first: the most words learned and forms covered.
@@ -27,6 +30,10 @@ function PassageList({ chapter, onOpen }: { chapter: Chapter; onOpen: (id: strin
   return (
     <section className="reader">
       <div className="toolbar"><h2>Read the New Testament</h2></div>
+      <button className="book-deck" onClick={onCards}>
+        <strong>1 John flashcards</strong>
+        <span className="muted">The words of the letter, chapter by chapter, each with a verse it comes from</span>
+      </button>
       <p className="muted reader-intro">
         Passages from the Greek New Testament, the most readable at chapter {chapter.number} first. Tap any word for its
         meaning and parsing; words you haven’t learned yet are underlined.

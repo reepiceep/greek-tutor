@@ -41,7 +41,7 @@ self.addEventListener('fetch', (event) => {
 
   // The app's own files: their names change with their contents, so a cached copy is always right.
   if (url.origin === self.location.origin) {
-    event.respondWith(caches.match(request).then((hit) => hit ?? fetch(request)))
+    event.respondWith(caches.match(request).then((hit) => (hit ? ranged(request, hit) : fetch(request))))
     return
   }
 
@@ -64,6 +64,25 @@ self.addEventListener('fetch', (event) => {
   }
   // Anything else goes to the network as usual.
 })
+
+// Safari only plays audio when a request for part of a file ("bytes=0-1") gets just that part back, as a 206.
+async function ranged(request, response) {
+  const range = /^bytes=(\d+)-(\d*)$/.exec(request.headers.get('range') ?? '')
+  if (!range) return response
+  const body = await response.arrayBuffer()
+  const start = Number(range[1])
+  const end = Math.min(range[2] ? Number(range[2]) : Infinity, body.byteLength - 1)
+  if (start > end) return new Response(null, { status: 416, headers: { 'Content-Range': `bytes */${body.byteLength}` } })
+  return new Response(body.slice(start, end + 1), {
+    status: 206,
+    headers: {
+      'Content-Type': response.headers.get('Content-Type') ?? 'application/octet-stream',
+      'Content-Length': String(end - start + 1),
+      'Content-Range': `bytes ${start}-${end}/${body.byteLength}`,
+      'Accept-Ranges': 'bytes',
+    },
+  })
+}
 
 async function recording(request) {
   const cache = await caches.open(RECORDING_CACHE)

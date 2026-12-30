@@ -8,7 +8,7 @@ interface Props {
   autoPlay?: boolean
 }
 
-/** A speaker button that plays Mounce's recording of a word. Renders nothing if there is no recording. */
+/** A speaker button that plays the recording of a word. Renders nothing if there is no recording. */
 export function AudioButton({ lemma, autoPlay }: Props) {
   const { settings } = useProgress()
   const [state, setState] = useState<'idle' | 'playing' | 'error'>('idle')

@@ -1,10 +1,11 @@
-import { RECORDINGS, type Recording } from '../data/audio'
+import { FIRST_JOHN_RECORDINGS, RECORDINGS, type Recording } from '../data/audio'
 
 export type Pronunciation = keyof Recording
 
-/** The recording for a word, if Mounce has one (looked up by lemma, e.g. "ἀλλά"). */
+/** The recording for a word, if there is one (looked up by lemma, e.g. "ἀλλά"). */
 export function recordingFor(lemma: string): Recording | undefined {
-  return RECORDINGS[lemma.normalize('NFC')]
+  const key = lemma.normalize('NFC')
+  return RECORDINGS[key] ?? FIRST_JOHN_RECORDINGS[key]
 }
 
 /** How long to wait for a recording to start before giving up (offline, slow or blocked). */
