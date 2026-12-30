@@ -90,6 +90,7 @@ export default function App() {
     { view: 'today', label: 'Today', glyph: '★' },
     { view: 'read', label: 'Read', glyph: '¶' },
     { view: 'cards', label: 'Flashcards', glyph: 'α' },
+    { view: 'verbs', label: 'Verbs', glyph: 'ω' },
   ]
   // Global screens, then this chapter's own: the nav shows them as two groups, split by a divider.
   const global: NavItem[] = [

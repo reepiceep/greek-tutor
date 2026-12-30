@@ -8,6 +8,7 @@ import { updateSettings, useProgress } from '../lib/progress'
 import type { JohnView } from '../lib/views'
 import { FirstJohnCards } from './FirstJohnCards'
 import { FirstJohnToday } from './FirstJohnToday'
+import { FirstJohnVerbs } from './FirstJohnVerbs'
 import { JohnChapters } from './JohnChapters'
 import { Passage } from './Reader'
 
@@ -16,6 +17,7 @@ export function FirstJohn({ chapter, view, go }: { chapter: Chapter; view: JohnV
   // The shared clock ticks once a minute; bring it up to date so a word just missed counts as due straight away.
   useEffect(refreshNow, [view])
   if (view === 'cards') return <FirstJohnCards chapter={chapter} />
+  if (view === 'verbs') return <FirstJohnVerbs chapter={chapter} />
   if (view === 'today') return <FirstJohnToday go={go} />
   if (view === 'read') return <JohnReader chapter={chapter} />
   return <JohnHome chapter={chapter} go={go} />
@@ -88,6 +90,7 @@ function JohnHome({ chapter, go }: { chapter: Chapter; go: (v: JohnView) => void
             <div className="actions left">
               <button onClick={() => open(n, 'cards')} aria-label={`Flashcards for chapter ${n}`}>Flashcards</button>
               <button onClick={() => open(n, 'read')} aria-label={`Read chapter ${n}`}>Read</button>
+              <button onClick={() => open(n, 'verbs')} aria-label={`Verbs in chapter ${n}`}>Verbs</button>
             </div>
           </div>
         ))}

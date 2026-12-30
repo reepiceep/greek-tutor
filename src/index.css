@@ -486,6 +486,34 @@ header nav .badge {
 .john-chapter.current { border-color: var(--accent); }
 .john-chapter .reading-known { font-size: 0.85rem; }
 .john-chapter .actions { margin-top: 10px; }
+/* 1 John's verbs: each verse, then its verbs in rows of form, lemma and parsing. */
+.john-verbs mark { background: color-mix(in srgb, var(--accent) 26%, transparent); color: inherit; border-radius: 4px; padding: 0 2px; }
+.verb-hide { margin: 14px 0; }
+.verb-group { margin-bottom: 14px; padding: 14px 16px; background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius); box-shadow: var(--shadow); }
+.verb-verse { margin: 0 0 10px; font-size: 1.25rem; line-height: 1.7; }
+.verb-rows { margin: 0; padding: 0; list-style: none; }
+.verb-rows li { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.2fr) minmax(0, 1.9fr); gap: 0 16px; align-items: baseline; padding: 7px 0; border-top: 1px solid var(--border); }
+.verb-form { font-size: 1.2rem; font-weight: 700; }
+.verb-english { font-weight: 600; }
+.verb-lemma { grid-column: 3; font-size: 0.92rem; }
+.verb-show { grid-column: 2 / 4; justify-self: start; padding: 2px 14px; font-size: 0.88rem; }
+.find-verbs .reading-text { margin: 12px 0; }
+.reading-text .rw.rw.found { background: var(--good-soft); box-shadow: 0 0 0 1px var(--good); }
+.reading-text .rw.rw.missed { background: none; box-shadow: 0 0 0 1px var(--bad); }
+.reading-text .rw.rw.wrong { background: var(--bad-soft); box-shadow: 0 0 0 1px var(--bad); text-decoration: line-through; }
+.parse-prompt { margin: 4px 0 8px; text-align: center; }
+.parse-one .verb-verse { max-width: 60ch; margin: 0 auto 16px; text-align: center; }
+.parse-row { display: grid; grid-template-columns: 5.5em minmax(0, 1fr); gap: 10px; align-items: center; padding: 6px 0; }
+.parse-label { color: var(--muted); font-size: 0.88rem; font-weight: 600; }
+.parse-row .chip { padding: 6px 14px; }
+.parse-row .chip.greek { font-size: 1.05rem; }
+.parse-row .chip.right { background: var(--good-soft); border-color: var(--good); }
+.parse-row .chip.wrong { background: var(--bad-soft); border-color: var(--bad); }
+@media (max-width: 560px) {
+  .verb-rows li { grid-template-columns: minmax(0, 1fr); }
+  .verb-show, .verb-lemma { grid-column: 1; }
+  .parse-row { grid-template-columns: minmax(0, 1fr); gap: 4px; }
+}
 .card-verse { max-width: 56ch; margin: 14px auto 0; padding-top: 12px; border-top: 1px solid var(--border); font-weight: 400; }
 .card-verse p { margin: 0 0 4px; }
 .card-verse mark { background: color-mix(in srgb, var(--accent) 26%, transparent); color: inherit; font-weight: 700; border-radius: 4px; padding: 0 2px; }

@@ -2,7 +2,7 @@ import type { View } from '../App'
 import type { Chapter, TopicView } from '../data/types'
 
 /** The screens of the 1 John section. */
-export type JohnView = 'home' | 'today' | 'read' | 'cards'
+export type JohnView = 'home' | 'today' | 'read' | 'cards' | 'verbs'
 
 /** Labels for the chapter-specific practice screens, used by the nav bar and the dashboard. */
 export const TOPIC_META: Record<TopicView, { nav: string; title: string; description: string; glyph: string }> = {

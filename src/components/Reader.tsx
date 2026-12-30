@@ -4,7 +4,7 @@ import type { Chapter, Reading, ReadingWord } from '../data/types'
 import { recordingFor } from '../lib/audio'
 import { updateSettings, useProgress } from '../lib/progress'
 import {
-  GRAMMAR_TOPIC, courseWord, describeParse, gloss, grammarChapter, isName, partOfSpeech, passageStats,
+  GRAMMAR_TOPIC, SPLIT, courseWord, describeParse, gloss, grammarChapter, isName, partOfSpeech, passageStats,
 } from '../lib/reader'
 import { AudioButton } from './AudioButton'
 
@@ -60,9 +60,6 @@ function PassageList({ chapter, onOpen }: { chapter: Chapter; onOpen: (id: strin
     </section>
   )
 }
-
-// Punctuation before and after a word; the elision mark ’ is part of the word (δι’).
-const SPLIT = /^([(—]*)(.*?)([,.·;:)—]*)$/u
 
 /** One passage to read. Without `onBack` it stands alone, with no list to go back to (1 John). */
 export function Passage({ reading, chapter, onBack }: { reading: Reading; chapter: Chapter; onBack?: () => void }) {
